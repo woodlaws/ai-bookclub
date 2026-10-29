@@ -78,6 +78,10 @@ a:hover { color: #2563eb; }
 .animate-4 { animation: fadeUp 0.6s ease both 0.55s; }
 .animate-5 { animation: fadeUp 0.6s ease both 0.7s; }
 .animate-6 { animation: fadeUp 0.6s ease both 0.85s; }
+.latest-books-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.latest-book-card { display: grid; grid-template-columns: 180px minmax(0,1fr); min-height: 360px; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 40px rgba(26,32,96,0.1); color: inherit; }
+.latest-book-cover { height: 100%; min-height: 360px; padding: 24px; display: flex; align-items: center; justify-content: center; background: #f7f8fc; }
+.latest-book-cover img { width: 100%; height: 100%; max-height: 312px; object-fit: contain; display: block; }
 .mockup-placeholder {
   background: repeating-linear-gradient(
     135deg,
@@ -119,6 +123,10 @@ a:hover { color: #2563eb; }
   .about-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
   /* Benefits */
   .benefits-grid { grid-template-columns: 1fr !important; }
+  .latest-books-grid { grid-template-columns: 1fr !important; }
+  .latest-book-card { grid-template-columns: 1fr !important; min-height: 660px; }
+  .latest-book-cover { min-height: 0; height: 280px; padding: 20px; }
+  .latest-book-cover img { width: auto !important; height: 240px !important; max-width: 100% !important; object-fit: contain !important; }
   /* Grid 셀 overflow 방지 */
   .feat-grid > div, .ai-grid > div, .stats-grid > div, .about-grid > div, .benefits-grid > div { min-width: 0; }
   [style*="grid-template-columns"] > * { min-width: 0; }
@@ -432,6 +440,42 @@ a:hover { color: #2563eb; }
     <div style="text-align: center;">
       <a href="/ai" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1a2060; color: #1a2060; border-radius: 8px; padding: 13px 28px; font-size: 20px; font-weight: 700;" style-hover="background:#1a2060;color:#fff">AI 활용 자세히 보기 →</a>
     </div>
+  </div>
+</section>
+
+<!-- LATEST SELECTED BOOKS -->
+<section id="latest-books" style="padding: 80px 48px; background: #fff;">
+  <div class="page-padding" style="max-width: 1340px; margin: 0 auto;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px;">
+      <span style="background: #2563eb; color: #fff; border-radius: 20px; padding: 5px 16px; font-size: 16px; font-weight: 700;">최신 선정</span>
+      <p style="font-size: 17px; font-weight: 700; letter-spacing: 0.12em; color: #2563eb; text-transform: uppercase;">Selected Books</p>
+    </div>
+    <h2 style="font-size: clamp(33px, 4vw, 52px); font-weight: 900; color: #1a2060; line-height: 1.2; margin-bottom: 14px;">2026년 11월 선정도서</h2>
+    <p style="font-size: 21px; color: #5a6490; line-height: 1.75; margin-bottom: 44px; max-width: 920px;">사업을 시스템으로 바꾸고, AI가 답하는 시대에 선택되는 콘텐츠를 함께 준비합니다.</p>
+    <div class="latest-books-grid">
+      <a class="latest-book-card" href="/books/business-philosophy" aria-label="사업의 철학 상세페이지 보기">
+        <div class="latest-book-cover"><img src="uploads/11-business-philosophy.jpg" alt="사업의 철학 책 표지" /></div>
+        <div style="padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;"><span style="background:#e8eeff;color:#2563eb;border-radius:20px;padding:4px 12px;font-size:15px;font-weight:800;">11월 선정도서</span><span style="background:#edf1fb;color:#2563eb;border-radius:20px;padding:4px 12px;font-size:15px;font-weight:800;">11번째 도서</span></div>
+          <h3 style="font-size: 28px; font-weight: 900; line-height: 1.3;">사업의 철학</h3>
+          <p style="font-size: 17px; color: #6b7ab0; font-weight: 700;">마이클 거버</p>
+          <p style="font-size: 17px; color: #5a6490; line-height: 1.7;">사업주가 모든 일을 직접 처리하는 구조에서 벗어나, 사람이 바뀌어도 운영되는 사업 시스템을 만드는 방법을 함께 살펴봅니다.</p>
+          <span style="font-size:16px;color:#2563eb;font-weight:800;margin-top:auto;">상세페이지 보기 →</span>
+        </div>
+      </a>
+      <a class="latest-book-card" href="/books/search-is-over-aeo-geo" aria-label="검색은 끝났다 상세페이지 보기">
+        <div class="latest-book-cover"><img src="uploads/12-search-is-over-aeo-geo.jpg" alt="검색은 끝났다 책 표지" /></div>
+        <div style="padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;"><span style="background:#fff5f0;color:#CC785C;border-radius:20px;padding:4px 12px;font-size:15px;font-weight:800;">11월 선정도서</span><span style="background:#fff5f0;color:#CC785C;border-radius:20px;padding:4px 12px;font-size:15px;font-weight:800;">12번째 도서</span></div>
+          <h3 style="font-size: 28px; font-weight: 900; line-height: 1.3;">검색은 끝났다</h3>
+          <p style="font-size: 15px; color: #6b7ab0; font-weight: 700;">AEO·GEO 마케팅</p>
+          <p style="font-size: 17px; color: #6b7ab0; font-weight: 700;">주민관 · 한종림 · 김진용</p>
+          <p style="font-size: 17px; color: #5a6490; line-height: 1.7;">AI가 고객의 질문에 답하는 시대, 내 사업과 콘텐츠가 AI의 답변에 등장하려면 무엇을 준비해야 하는지 함께 살펴봅니다.</p>
+          <span style="font-size:16px;color:#2563eb;font-weight:800;margin-top:auto;">상세페이지 보기 →</span>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:34px;"><a href="/books#november-2026" style="display:inline-flex;align-items:center;justify-content:center;border:2px solid #1a2060;color:#1a2060;border-radius:10px;padding:13px 28px;font-size:18px;font-weight:800;">11월 선정도서 전체 보기 →</a></div>
   </div>
 </section>
 

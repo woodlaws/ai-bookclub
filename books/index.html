@@ -121,6 +121,7 @@ a:hover { color: #2563eb; }
   .books-grid > div[style*="display: flex"] > div:last-child,
   .books-grid > div > div[style*="display: flex; gap: 0"] > div:last-child { padding: 20px 20px 24px !important; flex: unset !important; width: 100% !important; }
   .books-grid > a > div[style*="display: flex; gap: 0"] > div:last-child { padding: 20px 20px 24px !important; flex: unset !important; width: 100% !important; }
+  .books-grid > a.book-card-link { min-height: 640px; }
 }
 @media (max-width: 480px) {
   .archive-grid { grid-template-columns: 1fr !important; }
@@ -235,12 +236,66 @@ a:hover { color: #2563eb; }
   </div>
 </section>
 
-<!-- CURRENT BOOKS: SEPTEMBER 2026 -->
-<section id="current-books" style="background: #edf1fb; padding: 80px 48px;">
+<!-- LATEST BOOKS: NOVEMBER 2026 -->
+<section id="november-2026" style="background: #edf1fb; padding: 80px 48px;">
+  <span id="current-books" aria-hidden="true"></span>
   <div class="page-padding" style="max-width: 1340px; margin: 0 auto;">
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px;">
-      <span style="background: #2563eb; color: #fff; border-radius: 20px; padding: 5px 16px; font-size: 16px; font-weight: 700; letter-spacing: 0.06em;">이번 달</span>
-      <p style="font-size: 17px; font-weight: 700; letter-spacing: 0.12em; color: #2563eb; text-transform: uppercase;">Current Books</p>
+      <span style="background: #2563eb; color: #fff; border-radius: 20px; padding: 5px 16px; font-size: 16px; font-weight: 700; letter-spacing: 0.06em;">최신 선정</span>
+      <p style="font-size: 17px; font-weight: 700; letter-spacing: 0.12em; color: #2563eb; text-transform: uppercase;">Selected Books</p>
+    </div>
+    <h2 style="font-size: clamp(33px, 4vw, 52px); font-weight: 900; color: #1a2060; line-height: 1.2; margin-bottom: 14px;">2026년 11월 선정도서</h2>
+    <p style="font-size: 21px; color: #5a6490; line-height: 1.75; margin-bottom: 48px; max-width: 940px;"><strong style="color: #1a2060;">사업을 시스템으로 바꾸고, AI 답변에 선택되는 콘텐츠를 준비합니다.</strong><br/>『사업의 철학』으로 사람이 바뀌어도 운영되는 구조를 살펴보고, 『검색은 끝났다』로 AEO·GEO 시대의 고객 질문과 콘텐츠를 점검합니다.</p>
+
+    <div class="books-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+      <a class="book-card-link" href="/books/business-philosophy" aria-label="사업의 철학 상세페이지 보기" style="background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 40px rgba(26,32,96,0.1);">
+        <div style="display: flex; gap: 0; min-height: 100%;">
+          <div style="width: 200px; flex-shrink: 0; padding: 28px 0 28px 28px;">
+            <img class="new-book-cover" src="../uploads/11-business-philosophy.jpg" style="width: 100%; aspect-ratio: 2/3; object-fit: contain; background: #f7f8fc; border-radius: 8px; box-shadow: 4px 4px 20px rgba(26,32,96,0.15); display: block;" alt="사업의 철학 책 표지" />
+          </div>
+          <div style="padding: 28px 28px 28px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span style="background: #e8eeff; color: #2563eb; border-radius: 20px; padding: 4px 12px; font-size: 16px; font-weight: 700;">11월 선정도서</span>
+              <span style="background: #edf1fb; color: #2563eb; border-radius: 20px; padding: 4px 12px; font-size: 16px; font-weight: 700;">11번째 도서</span>
+            </div>
+            <h3 style="font-size: 26px; font-weight: 900; color: #1a2060; line-height: 1.3;">사업의 철학</h3>
+            <p style="font-size: 17px; color: #6b7ab0; font-weight: 600;">마이클 거버</p>
+            <p style="font-size: 16px; color: #2563eb; font-weight: 700;">모임 일정은 추후 공지됩니다.</p>
+            <p style="font-size: 18px; color: #5a6490; line-height: 1.7;">사업주가 모든 일을 직접 처리하는 구조에서 벗어나, 사람이 바뀌어도 운영되는 사업 시스템을 만드는 방법을 함께 살펴봅니다.</p>
+            <span style="font-size: 16px; color: #2563eb; font-weight: 800; margin-top: auto;">상세페이지 보기 →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="book-card-link" href="/books/search-is-over-aeo-geo" aria-label="검색은 끝났다 상세페이지 보기" style="background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 40px rgba(26,32,96,0.1);">
+        <div style="display: flex; gap: 0; min-height: 100%;">
+          <div style="width: 200px; flex-shrink: 0; padding: 28px 0 28px 28px;">
+            <img class="new-book-cover" src="../uploads/12-search-is-over-aeo-geo.jpg" style="width: 100%; aspect-ratio: 2/3; object-fit: contain; background: #f7f8fc; border-radius: 8px; box-shadow: 4px 4px 20px rgba(26,32,96,0.15); display: block;" alt="검색은 끝났다 책 표지" />
+          </div>
+          <div style="padding: 28px 28px 28px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span style="background: #fff5f0; color: #CC785C; border-radius: 20px; padding: 4px 12px; font-size: 16px; font-weight: 700;">11월 선정도서</span>
+              <span style="background: #fff5f0; color: #CC785C; border-radius: 20px; padding: 4px 12px; font-size: 16px; font-weight: 700;">12번째 도서</span>
+            </div>
+            <h3 style="font-size: 26px; font-weight: 900; color: #1a2060; line-height: 1.3;">검색은 끝났다</h3>
+            <p style="font-size: 15px; color: #6b7ab0; font-weight: 600;">AEO·GEO 마케팅</p>
+            <p style="font-size: 17px; color: #6b7ab0; font-weight: 600;">주민관 · 한종림 · 김진용</p>
+            <p style="font-size: 16px; color: #2563eb; font-weight: 700;">모임 일정은 추후 공지됩니다.</p>
+            <p style="font-size: 18px; color: #5a6490; line-height: 1.7;">AI가 고객의 질문에 답하는 시대, 내 사업과 콘텐츠가 AI의 답변에 등장하려면 무엇을 준비해야 하는지 함께 살펴봅니다.</p>
+            <span style="font-size: 16px; color: #2563eb; font-weight: 800; margin-top: auto;">상세페이지 보기 →</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PAST BOOKS: SEPTEMBER 2026 -->
+<section id="september-2026" style="background: #fff; padding: 80px 48px;">
+  <div class="page-padding" style="max-width: 1340px; margin: 0 auto;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px;">
+      <span style="background: #e8eeff; color: #6b7ab0; border-radius: 20px; padding: 5px 16px; font-size: 16px; font-weight: 700; letter-spacing: 0.06em;">이전 선정도서</span>
+      <p style="font-size: 17px; font-weight: 700; letter-spacing: 0.12em; color: #6b7ab0; text-transform: uppercase;">Archive</p>
     </div>
     <h2 style="font-size: clamp(33px, 4vw, 52px); font-weight: 900; color: #1a2060; line-height: 1.2; margin-bottom: 14px;">2026년 9월 선정 도서</h2>
     <p style="font-size: 21px; color: #5a6490; line-height: 1.75; margin-bottom: 48px; max-width: 860px;"><strong style="color: #1a2060;">9월의 주제: 실행하는 사람에서 AI 검색에 선택받는 브랜드로</strong><br/>한 권은 완벽주의를 벗어나 바로 실행하는 결단력을 만들고, 한 권은 제로클릭 시대에 AI가 선택하는 브랜드와 콘텐츠 전략을 익히게 해줍니다.</p>
@@ -299,12 +354,12 @@ a:hover { color: #2563eb; }
   </div>
 </section>
 
-<!-- UPCOMING BOOKS: OCTOBER 2026 -->
-<section id="october-2026" style="background: #fff; padding: 80px 48px;">
+<!-- PAST BOOKS: OCTOBER 2026 -->
+<section id="october-2026" style="background: #edf1fb; padding: 80px 48px;">
   <div class="page-padding" style="max-width: 1340px; margin: 0 auto;">
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px;">
-      <span style="background: #e8eeff; color: #2563eb; border-radius: 20px; padding: 5px 16px; font-size: 16px; font-weight: 700; letter-spacing: 0.06em;">다음 달</span>
-      <p style="font-size: 17px; font-weight: 700; letter-spacing: 0.12em; color: #2563eb; text-transform: uppercase;">Upcoming Books</p>
+      <span style="background: #e8eeff; color: #6b7ab0; border-radius: 20px; padding: 5px 16px; font-size: 16px; font-weight: 700; letter-spacing: 0.06em;">이전 선정도서</span>
+      <p style="font-size: 17px; font-weight: 700; letter-spacing: 0.12em; color: #6b7ab0; text-transform: uppercase;">Archive</p>
     </div>
     <h2 style="font-size: clamp(33px, 4vw, 52px); font-weight: 900; color: #1a2060; line-height: 1.2; margin-bottom: 14px;">2026년 10월 선정 도서</h2>
     <p style="font-size: 21px; color: #5a6490; line-height: 1.75; margin-bottom: 48px; max-width: 940px;"><strong style="color: #1a2060;">내 시간을 바꾸고, 내 사업의 다음 기회를 찾는 10월</strong><br/>『레버리지』로 일하는 방식을 돌아보고, 『트렌드 코리아 2027』로 고객과 시장의 변화를 준비합니다.</p>
@@ -609,11 +664,27 @@ a:hover { color: #2563eb; }
       <p style="font-size: 21px; color: #5a6490; line-height: 1.7;">매달 선정된 책은 이곳에 계속 쌓입니다.<br/>시간이 지날수록 AI 독서클럽의 지식 아카이브가 만들어집니다.</p>
     </div>
     <div class="archive-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
-      <!-- October 2026 (upcoming) -->
-      <a href="#october-2026" style="background: #edf1fb; border: 2px solid #cbd8fb; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s;" style-hover="transform:translateY(-4px)">
+      <!-- November 2026 (latest) -->
+      <a href="#november-2026" style="background: #1a2060; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s;" style-hover="transform:translateY(-4px)">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-          <span style="font-size: 17px; font-weight: 700; color: #2563eb; letter-spacing: 0.06em;">2026년 10월</span>
-          <span style="background: #e8eeff; color: #2563eb; border-radius: 10px; padding: 3px 10px; font-size: 12px; font-weight: 700;">다음 달</span>
+          <span style="font-size: 17px; font-weight: 700; color: rgba(147,197,253,1); letter-spacing: 0.06em;">2026년 11월</span>
+          <span style="background: #2563eb; color: #fff; border-radius: 10px; padding: 3px 10px; font-size: 12px; font-weight: 700;">최신 선정</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="../uploads/11-business-philosophy.jpg" style="width: 32px; height: 44px; object-fit: contain; background: #f7f8fc; border-radius: 4px; flex-shrink: 0; display: block;" alt="사업의 철학" />
+            <div><p style="font-size: 18px; font-weight: 700; color: #fff;">사업의 철학</p><p style="font-size: 16px; color: rgba(255,255,255,0.5);">사업 시스템 · 매뉴얼</p></div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="../uploads/12-search-is-over-aeo-geo.jpg" style="width: 32px; height: 44px; object-fit: contain; background: #f7f8fc; border-radius: 4px; flex-shrink: 0; display: block;" alt="검색은 끝났다" />
+            <div><p style="font-size: 18px; font-weight: 700; color: #fff;">검색은 끝났다</p><p style="font-size: 16px; color: rgba(255,255,255,0.5);">AEO · GEO 마케팅</p></div>
+          </div>
+        </div>
+      </a>
+      <!-- October 2026 -->
+      <a href="#october-2026" style="background: #edf1fb; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s;" style-hover="transform:translateY(-4px)">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <span style="font-size: 17px; font-weight: 700; color: #6b7ab0; letter-spacing: 0.06em;">2026년 10월</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 10px;">
@@ -626,20 +697,19 @@ a:hover { color: #2563eb; }
           </div>
         </div>
       </a>
-      <!-- September 2026 (current) -->
-      <a href="#current-books" style="background: #1a2060; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s;" style-hover="transform:translateY(-4px)">
+      <!-- September 2026 -->
+      <a href="#september-2026" style="background: #edf1fb; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s;" style-hover="transform:translateY(-4px)">
         <div style="display: flex; align-items: center; justify-content: space-between;">
-          <span style="font-size: 17px; font-weight: 700; color: rgba(147,197,253,1); letter-spacing: 0.06em;">2026년 9월</span>
-          <span style="background: #2563eb; color: #fff; border-radius: 10px; padding: 3px 10px; font-size: 12px; font-weight: 700;">이번 달</span>
+          <span style="font-size: 17px; font-weight: 700; color: #6b7ab0; letter-spacing: 0.06em;">2026년 9월</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 10px;">
             <img src="../uploads/7.결단.jpg" style="width: 32px; height: 44px; object-fit: contain; background: #f7f8fc; border-radius: 4px; flex-shrink: 0; display: block;" alt="결단" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #fff;">결단</p><p style="font-size: 16px; color: rgba(255,255,255,0.5);">결단력 · 실행력</p></div>
+            <div><p style="font-size: 18px; font-weight: 700; color: #1a2060;">결단</p><p style="font-size: 16px; color: #6b7ab0;">결단력 · 실행력</p></div>
           </div>
           <div style="display: flex; align-items: center; gap: 10px;">
             <img src="../uploads/8.제로클릭.jpg" style="width: 32px; height: 44px; object-fit: contain; background: #f7f8fc; border-radius: 4px; flex-shrink: 0; display: block;" alt="제로클릭" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #fff;">제로클릭</p><p style="font-size: 16px; color: rgba(255,255,255,0.5);">AI 검색 · GEO</p></div>
+            <div><p style="font-size: 18px; font-weight: 700; color: #1a2060;">제로클릭</p><p style="font-size: 16px; color: #6b7ab0;">AI 검색 · GEO</p></div>
           </div>
         </div>
       </a>
