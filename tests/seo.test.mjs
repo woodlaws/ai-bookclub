@@ -35,19 +35,15 @@ test('robots와 사이트맵은 대표 도메인과 비공개 경로 제한을 �
   const statics = readFileSync(join(root, 'sitemap-static.xml'), 'utf8');
   assert.match(robots, /Sitemap: https:\/\/aibookclub\.kr\/sitemap\.xml/);
   assert.match(robots, /Disallow: \/admin\//);
-  assert.match(robots, /Disallow: \/community\/records/);
-  assert.match(robots, /Disallow: \/community\/inquiries/);
   assert.match(index, /https:\/\/aibookclub\.kr\/sitemap-static\.xml/);
-  assert.match(index, /https:\/\/aibookclub\.kr\/api\/community-sitemap/);
-  assert.doesNotMatch(statics, /\/admin\/|\/community\/records|\/community\/inquiries/);
+  assert.doesNotMatch(`${index}${statics}`, /\/admin\/|\/community/);
   assert.doesNotMatch(`${robots}${index}${statics}`, /\.vercel\.app/);
 });
 
-test('동적 게시판 대표 URL도 새 도메인을 사용한다', () => {
-  const community = readFileSync(join(root, 'community', 'community.js'), 'utf8');
-  const dynamicSitemap = readFileSync(join(root, 'api', 'community-sitemap.js'), 'utf8');
-  assert.match(community, /https:\/\/aibookclub\.kr\/community\//);
-  assert.match(dynamicSitemap, /SITE_URL='https:\/\/aibookclub\.kr'/);
-  assert.doesNotMatch(dynamicSitemap, /status\(503\)/);
-  assert.doesNotMatch(`${community}${dynamicSitemap}`, /\.vercel\.app/);
+test('클럽 게시판은 메뉴와 라우팅에서 완전히 제거되었다', () => {
+  const support = readFileSync(join(root, 'support.js'), 'utf8');
+  const vercel = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8'));
+  assert.doesNotMatch(support, /클럽 게시판|\/community/);
+  assert.ok(!vercel.rewrites || !JSON.stringify(vercel.rewrites).includes('community'));
+  assert.ok(vercel.redirects.some((r) => r.source === '/community/:path*' && r.destination === '/'));
 });
