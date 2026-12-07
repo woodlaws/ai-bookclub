@@ -107,8 +107,16 @@ a:hover { color: #2563eb; }
   .wk-days { grid-template-columns: 1fr !important; }
   .wk-places { grid-template-columns: 1fr !important; }
   .wk-btns > a { flex: 1 1 100%; text-align: center; }
-  .wk-table { font-size: 16px; }
-  .wk-table th, .wk-table td { padding: 12px 10px; }
+  .wk-table thead { display: none; }
+  .wk-table, .wk-table tbody { display: block; }
+  .wk-table tr { display: grid; grid-template-columns: 74px 1fr; column-gap: 10px; row-gap: 4px; padding: 14px 18px; border-bottom: 1px solid rgba(26,32,96,0.07); }
+  .wk-table tr:last-child { border-bottom: none; }
+  .wk-table tr.stay { background: #f6f8fe; }
+  .wk-table td { display: block; padding: 0 !important; border: none !important; background: none !important; font-size: 16px; overflow-wrap: normal !important; word-break: keep-all !important; }
+  .wk-table td.t { grid-row: span 2; width: auto; white-space: normal; font-size: 16px; }
+  .wk-table td.n { font-size: 17px; }
+  .wk-table td:nth-child(3) { grid-column: 2; color: #4a5490; }
+  .wk-table td:empty { display: none; }
   .wk-day > div { padding: 18px 18px !important; }
 }
 </style>
@@ -250,7 +258,7 @@ a:hover { color: #2563eb; }
             <tr><td class="t">10:00</td><td class="n">홍천 은행나무숲</td><td>노랗게 물든 가을, 잊지 못할 풍경 속으로</td></tr>
             <tr><td class="t">12:00</td><td class="n">삼봉통나무산장 점심</td><td>정겨운 산장의 맛, 든든한 점심 한 끼</td></tr>
             <tr><td class="t">13:30</td><td class="n">귀가 출발</td><td>좋은 추억을 가슴에 담아 다시 일상으로</td></tr>
-            <tr class="stay"><td class="t">17:00~18:00</td><td class="n" colspan="2">선릉 도착 예상</td></tr>
+            <tr class="stay"><td class="t">17:00~<wbr/>18:00</td><td class="n" colspan="2">선릉 도착 예상</td></tr>
           </tbody>
         </table>
       </article>
