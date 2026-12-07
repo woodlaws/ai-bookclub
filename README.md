@@ -15,6 +15,7 @@
 | `/ai` | `ai/index.html` | AI 활용 |
 | `/benefits` | `benefits/index.html` | 멤버 혜택 |
 | `/writing-school` | `writing-school/index.html` | 비즈니스 책쓰기 스쿨 |
+| `/workation` | `workation/index.html` | 제1회 거상 워케이션 (홍천 가을 힐링 워크숍) |
 | `/join` | `join/index.html` | 내부 가입 신청서 및 가입 안내 |
 
 폴더형 `index.html` 구조라 Vercel에서 별도 rewrite 없이 clean URL이 그대로 동작합니다. 구 `.dc.html` 주소는 `vercel.json`의 301 리다이렉트로 처리됩니다.
@@ -38,7 +39,7 @@
 
 ## 배포 후 확인할 주소
 
-`/` `/about` `/books` `/books/leverage` `/books/trend-korea-2027` `/program` `/ai` `/benefits` `/writing-school` `/join`
+`/` `/about` `/books` `/books/leverage` `/books/trend-korea-2027` `/program` `/ai` `/benefits` `/writing-school` `/workation` `/join`
 `/og-image.png` `/favicon.png` `/apple-touch-icon.png` `/robots.txt` `/sitemap.xml` `/llms.txt`
 
 ## 카카오톡 공유 미리보기
