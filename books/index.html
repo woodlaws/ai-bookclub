@@ -126,6 +126,51 @@ a:hover { color: #2563eb; }
 @media (max-width: 480px) {
   .archive-grid { grid-template-columns: 1fr !important; }
 }
+
+/* 월별 아카이브: 1~12월 타임라인 + 선택한 달 도서 */
+.arc-year-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.arc-year { font-size: 26px; font-weight: 900; color: #1a2060; letter-spacing: 0.02em; }
+.arc-hint { font-size: 16px; color: #6b7ab0; }
+.arc-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; position: relative; }
+.arc-month { font-family: inherit; border-radius: 14px; padding: 14px 4px 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; border: 2px solid transparent; transition: transform 0.15s, background 0.15s; }
+.arc-month .arc-m { font-size: 19px; font-weight: 800; line-height: 1.2; }
+.arc-month .arc-sub { font-size: 13px; font-weight: 700; line-height: 1.2; }
+.arc-month.has { background: #edf1fb; color: #1a2060; cursor: pointer; }
+.arc-month.has .arc-sub { color: #2563eb; }
+.arc-month.has:hover { transform: translateY(-3px); border-color: #c7d4f5; }
+.arc-month.on { background: #1a2060; color: #fff; cursor: pointer; border-color: #1a2060; box-shadow: 0 10px 28px rgba(26,32,96,0.25); }
+.arc-month.on .arc-sub { color: #93c5fd; }
+.arc-month.empty { background: #fff; color: #b9c2e0; border: 2px dashed #dfe5f5; cursor: default; }
+.arc-month.empty .arc-sub { color: #c9d1ea; }
+.arc-panel { margin-top: 22px; background: #edf1fb; border-radius: 24px; padding: 32px; }
+.arc-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+.arc-panel-title { font-size: 28px; font-weight: 900; color: #1a2060; }
+.arc-badge { display: inline-block; white-space: nowrap; background: #2563eb; color: #fff; border-radius: 10px; padding: 4px 12px; font-size: 14px; font-weight: 700; margin-left: 10px; vertical-align: middle; }
+.arc-more { font-size: 17px; font-weight: 700; color: #2563eb; }
+.arc-books { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.arc-book { background: #fff; border-radius: 18px; padding: 20px; display: flex; align-items: center; gap: 20px; }
+.arc-book img { width: 92px; height: 132px; object-fit: contain; background: #f7f8fc; border-radius: 6px; flex-shrink: 0; display: block; box-shadow: 0 6px 18px rgba(26,32,96,0.15); }
+.arc-book-kind { font-size: 14px; font-weight: 700; color: #2563eb; margin-bottom: 6px; }
+.arc-book-title { font-size: 22px; font-weight: 800; color: #1a2060; line-height: 1.35; margin-bottom: 6px; }
+.arc-book-tags { font-size: 16px; color: #6b7ab0; }
+@media (max-width: 1080px) {
+  .arc-month .arc-m { font-size: 16px; }
+  .arc-month .arc-sub { font-size: 12px; }
+}
+@media (max-width: 768px) {
+  .arc-months { grid-template-columns: repeat(6, 1fr) !important; gap: 6px; }
+  .arc-month { padding: 10px 2px 9px; border-radius: 12px; }
+  .arc-month .arc-m { font-size: 16px; }
+  .arc-month .arc-sub { font-size: 11px; }
+  .arc-hint { font-size: 14px; }
+  .arc-panel { padding: 20px 16px; border-radius: 18px; }
+  .arc-panel-title { font-size: 22px; }
+  .arc-books { grid-template-columns: 1fr !important; gap: 12px; }
+  .arc-book { padding: 14px; gap: 14px; }
+  .arc-book img { width: 72px !important; height: 104px !important; max-width: 72px !important; }
+  .arc-book-title { font-size: 18px; }
+  .arc-book-tags { font-size: 14px; }
+}
 </style>
 </helmet>
 
@@ -523,7 +568,7 @@ a:hover { color: #2563eb; }
 </section>
 
 <!-- PAST BOOKS: JULY 2026 -->
-<section style="background: #fff; padding: 80px 48px;">
+<section id="july-2026" style="background: #fff; padding: 80px 48px;">
   <div class="page-padding" style="max-width: 1340px; margin: 0 auto;">
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px;">
       <span style="background: #e8eeff; color: #6b7ab0; border-radius: 20px; padding: 5px 16px; font-size: 16px; font-weight: 700; letter-spacing: 0.06em;">지난 달</span>
@@ -582,7 +627,7 @@ a:hover { color: #2563eb; }
 </section>
 
 <!-- PAST BOOKS: JUNE 2026 -->
-<section style="background: #edf1fb; padding: 80px 48px;">
+<section id="june-2026" style="background: #edf1fb; padding: 80px 48px;">
   <div class="page-padding" style="max-width: 1340px; margin: 0 auto;">
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px;">
       <span style="background: #e8eeff; color: #6b7ab0; border-radius: 20px; padding: 5px 16px; font-size: 16px; font-weight: 700; letter-spacing: 0.06em;">지난 달</span>
@@ -719,115 +764,34 @@ a:hover { color: #2563eb; }
       <h2 style="font-size: clamp(30px, 4vw, 48px); font-weight: 900; color: #1a2060; line-height: 1.25; margin-bottom: 14px;">월별 선정 도서 아카이브</h2>
       <p style="font-size: 21px; color: #5a6490; line-height: 1.7;">매달 선정된 책은 이곳에 계속 쌓입니다.<br/>시간이 지날수록 AI 독서클럽의 지식 아카이브가 만들어집니다.</p>
     </div>
-    <div class="archive-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
-      <!-- December 2026 (latest) -->
-      <a href="#december-2026" style="background: #1a2060; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s;" style-hover="transform:translateY(-4px)">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-          <span style="font-size: 17px; font-weight: 700; color: rgba(147,197,253,1); letter-spacing: 0.06em;">2026년 12월</span>
-          <span style="background: #2563eb; color: #fff; border-radius: 10px; padding: 3px 10px; font-size: 12px; font-weight: 700;">최신 선정</span>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="../uploads/13-okr-john-doerr.jpg" style="width: 32px; height: 44px; object-fit: contain; background: #f7f8fc; border-radius: 4px; flex-shrink: 0; display: block;" alt="OKR" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #fff;">OKR</p><p style="font-size: 16px; color: rgba(255,255,255,0.5);">목표 설정 · 실행</p></div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="../uploads/14-brand-ai-language.jpg" style="width: 32px; height: 44px; object-fit: contain; background: #f7f8fc; border-radius: 4px; flex-shrink: 0; display: block;" alt="브랜드, AI의 언어로 말하라" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #fff;">브랜드, AI의 언어로 말하라</p><p style="font-size: 16px; color: rgba(255,255,255,0.5);">AI 브랜딩 · GEO</p></div>
-          </div>
-        </div>
-      </a>
-      <!-- November 2026 -->
-      <a href="#november-2026" style="background: #edf1fb; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s;" style-hover="transform:translateY(-4px)">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-          <span style="font-size: 17px; font-weight: 700; color: #6b7ab0; letter-spacing: 0.06em;">2026년 11월</span>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="../uploads/11-business-philosophy.jpg" style="width: 32px; height: 44px; object-fit: contain; background: #f7f8fc; border-radius: 4px; flex-shrink: 0; display: block;" alt="사업의 철학" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #1a2060;">사업의 철학</p><p style="font-size: 16px; color: #6b7ab0;">사업 시스템 · 매뉴얼</p></div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="../uploads/12-search-is-over-aeo-geo.jpg" style="width: 32px; height: 44px; object-fit: contain; background: #f7f8fc; border-radius: 4px; flex-shrink: 0; display: block;" alt="검색은 끝났다" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #1a2060;">검색은 끝났다</p><p style="font-size: 16px; color: #6b7ab0;">AEO · GEO 마케팅</p></div>
-          </div>
-        </div>
-      </a>
-      <!-- October 2026 -->
-      <a href="#october-2026" style="background: #edf1fb; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s;" style-hover="transform:translateY(-4px)">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-          <span style="font-size: 17px; font-weight: 700; color: #6b7ab0; letter-spacing: 0.06em;">2026년 10월</span>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="../uploads/9.레버리지.jpg" style="width: 32px; height: 44px; object-fit: contain; background: #f7f8fc; border-radius: 4px; flex-shrink: 0; display: block;" alt="레버리지" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #1a2060;">레버리지</p><p style="font-size: 16px; color: #6b7ab0;">시간 · 강점 · 시스템</p></div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="../uploads/10.트렌드코리아2027.jpg" style="width: 32px; height: 44px; object-fit: contain; background: #f7f8fc; border-radius: 4px; flex-shrink: 0; display: block;" alt="트렌드 코리아 2027" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #1a2060;">트렌드 코리아 2027</p><p style="font-size: 16px; color: #6b7ab0;">고객 · 시장 · 사업 실험</p></div>
-          </div>
-        </div>
-      </a>
-      <!-- September 2026 -->
-      <a href="#september-2026" style="background: #edf1fb; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s;" style-hover="transform:translateY(-4px)">
-        <div style="display: flex; align-items: center; justify-content: space-between;">
-          <span style="font-size: 17px; font-weight: 700; color: #6b7ab0; letter-spacing: 0.06em;">2026년 9월</span>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="../uploads/7.결단.jpg" style="width: 32px; height: 44px; object-fit: contain; background: #f7f8fc; border-radius: 4px; flex-shrink: 0; display: block;" alt="결단" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #1a2060;">결단</p><p style="font-size: 16px; color: #6b7ab0;">결단력 · 실행력</p></div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="../uploads/8.제로클릭.jpg" style="width: 32px; height: 44px; object-fit: contain; background: #f7f8fc; border-radius: 4px; flex-shrink: 0; display: block;" alt="제로클릭" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #1a2060;">제로클릭</p><p style="font-size: 16px; color: #6b7ab0;">AI 검색 · GEO</p></div>
-          </div>
-        </div>
-      </a>
-      <!-- August 2026 -->
-      <a href="#august-2026" style="background: #edf1fb; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s;" style-hover="transform:translateY(-4px)">
-        <span style="font-size: 17px; font-weight: 700; color: #6b7ab0; letter-spacing: 0.06em;">2026년 8월</span>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="../uploads/퓨처셀프.jpg" style="width: 32px; height: 44px; object-fit: cover; border-radius: 4px; flex-shrink: 0; display: block;" alt="퓨처셀프" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #1a2060;">퓨처셀프</p><p style="font-size: 16px; color: #6b7ab0;">자기계발 · 미래 정체성</p></div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="../uploads/AI가선택하는브랜드의미밀.jpg" style="width: 32px; height: 44px; object-fit: cover; border-radius: 4px; flex-shrink: 0; display: block;" alt="AI가 선택하는 브랜드의 비밀, AEO" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #1a2060;">AI가 선택하는 브랜드의 비밀, AEO</p><p style="font-size: 16px; color: #6b7ab0;">마케팅 · AI 검색 · AEO</p></div>
-          </div>
-        </div>
-      </a>
-      <!-- July 2026 -->
-      <div style="background: #edf1fb; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
-        <span style="font-size: 17px; font-weight: 700; color: #6b7ab0; letter-spacing: 0.06em;">2026년 7월</span>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="../uploads/아주작은습관의힘.jfif" style="width: 32px; height: 44px; object-fit: cover; border-radius: 4px; flex-shrink: 0; display: block;" alt="아주 작은 습관의 힘" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #1a2060;">아주 작은 습관의 힘</p><p style="font-size: 16px; color: #6b7ab0;">자기계발 · 습관 형성</p></div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="../uploads/AI상위노출.png" style="width: 32px; height: 44px; object-fit: cover; border-radius: 4px; flex-shrink: 0; display: block;" alt="AI상위노출" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #1a2060;">AI상위노출</p><p style="font-size: 16px; color: #6b7ab0;">마케팅 · AI 검색</p></div>
-          </div>
-        </div>
+    <div class="arc-year-row">
+      <span class="arc-year">2026년</span>
+      <span class="arc-hint">월을 누르면 그 달의 선정 도서가 아래에 나옵니다</span>
+    </div>
+    <div class="arc-months">
+      <sc-for list="{{ archiveMonths }}" as="m" hint-placeholder-count="12">
+        <button type="button" class="{{ m.cls }}" onClick="{{ m.select }}" aria-label="{{ m.aria }}">
+          <span class="arc-m">{{ m.label }}</span>
+          <span class="arc-sub">{{ m.sub }}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div class="arc-panel">
+      <div class="arc-panel-head">
+        <p class="arc-panel-title">{{ archiveSel.title }}<sc-if value="{{ archiveSel.latest }}" hint-placeholder-val="{{ true }}"><span class="arc-badge">최신 선정</span></sc-if></p>
+        <a class="arc-more" href="{{ archiveSel.anchor }}">이 달 도서 자세히 보기 ↓</a>
       </div>
-      <!-- June 2026 -->
-      <div style="background: #edf1fb; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
-        <span style="font-size: 17px; font-weight: 700; color: #6b7ab0; letter-spacing: 0.06em;">2026년 6월</span>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="../uploads/원씽.png" style="width: 32px; height: 44px; object-fit: cover; border-radius: 4px; flex-shrink: 0; display: block;" alt="원씽" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #1a2060;">원씽</p><p style="font-size: 16px; color: #6b7ab0;">자기계발 · 집중</p></div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="../uploads/AEO.GEO생존전략.png" style="width: 32px; height: 44px; object-fit: cover; border-radius: 4px; flex-shrink: 0; display: block;" alt="AEO.GEO 생존 전략" />
-            <div><p style="font-size: 18px; font-weight: 700; color: #1a2060;">AEO.GEO 생존 전략</p><p style="font-size: 16px; color: #6b7ab0;">AI 검색 · 콘텐츠</p></div>
-          </div>
-        </div>
-      </div>
-        </div>
+      <div class="arc-books">
+        <sc-for list="{{ archiveSel.books }}" as="b" hint-placeholder-count="2">
+          <a class="arc-book" href="{{ archiveSel.anchor }}">
+            <img src="{{ b.img }}" alt="{{ b.title }}" />
+            <div>
+              <p class="arc-book-kind">{{ b.kind }}</p>
+              <p class="arc-book-title">{{ b.title }}</p>
+              <p class="arc-book-tags">{{ b.tags }}</p>
+            </div>
+          </a>
+        </sc-for>
       </div>
     </div>
   </div>
@@ -866,12 +830,65 @@ a:hover { color: #2563eb; }
 
 </x-dc>
 <script type="text/x-dc" data-dc-script>
+const ARCHIVE_YEAR = 2026;
+const ARCHIVE_BOOKS = {
+  6: { anchor: '#june-2026', books: [
+    { kind: 'Book 01 · 자기계발서', title: '원씽', tags: '자기계발 · 집중', img: '../uploads/원씽.png' },
+    { kind: 'Book 02 · 실전 활용서', title: 'AEO.GEO 생존 전략', tags: 'AI 검색 · 콘텐츠', img: '../uploads/AEO.GEO생존전략.png' }
+  ] },
+  7: { anchor: '#july-2026', books: [
+    { kind: 'Book 01 · 자기계발서', title: '아주 작은 습관의 힘', tags: '자기계발 · 습관 형성', img: '../uploads/아주작은습관의힘.jfif' },
+    { kind: 'Book 02 · 실전 활용서', title: 'AI상위노출', tags: '마케팅 · AI 검색', img: '../uploads/AI상위노출.png' }
+  ] },
+  8: { anchor: '#august-2026', books: [
+    { kind: 'Book 01 · 자기계발서', title: '퓨처셀프', tags: '자기계발 · 미래 정체성', img: '../uploads/퓨처셀프.jpg' },
+    { kind: 'Book 02 · 실전 활용서', title: 'AI가 선택하는 브랜드의 비밀, AEO', tags: '마케팅 · AI 검색 · AEO', img: '../uploads/AI가선택하는브랜드의미밀.jpg' }
+  ] },
+  9: { anchor: '#september-2026', books: [
+    { kind: 'Book 01 · 자기계발서', title: '결단', tags: '결단력 · 실행력', img: '../uploads/7.결단.jpg' },
+    { kind: 'Book 02 · 실전 활용서', title: '제로클릭', tags: 'AI 검색 · GEO', img: '../uploads/8.제로클릭.jpg' }
+  ] },
+  10: { anchor: '#october-2026', books: [
+    { kind: 'Book 01 · 자기계발서', title: '레버리지', tags: '시간 · 강점 · 시스템', img: '../uploads/9.레버리지.jpg' },
+    { kind: 'Book 02 · 실전 활용서', title: '트렌드 코리아 2027', tags: '고객 · 시장 · 사업 실험', img: '../uploads/10.트렌드코리아2027.jpg' }
+  ] },
+  11: { anchor: '#november-2026', books: [
+    { kind: 'Book 01 · 자기계발서', title: '사업의 철학', tags: '사업 시스템 · 매뉴얼', img: '../uploads/11-business-philosophy.jpg' },
+    { kind: 'Book 02 · 실전 활용서', title: '검색은 끝났다', tags: 'AEO · GEO 마케팅', img: '../uploads/12-search-is-over-aeo-geo.jpg' }
+  ] },
+  12: { anchor: '#december-2026', books: [
+    { kind: 'Book 01 · 자기계발서', title: 'OKR', tags: '목표 설정 · 실행', img: '../uploads/13-okr-john-doerr.jpg' },
+    { kind: 'Book 02 · 실전 활용서', title: '브랜드, AI의 언어로 말하라', tags: 'AI 브랜딩 · GEO', img: '../uploads/14-brand-ai-language.jpg' }
+  ] }
+};
+const ARCHIVE_LATEST = Math.max(...Object.keys(ARCHIVE_BOOKS).map(Number));
+
 class Component extends DCLogic {
-  state = { mobileOpen: false };
+  state = { mobileOpen: false, archiveMonth: ARCHIVE_LATEST };
   renderVals() {
+    const sel = this.state.archiveMonth;
+    const archiveMonths = Array.from({ length: 12 }, (_, i) => {
+      const m = i + 1;
+      const data = ARCHIVE_BOOKS[m];
+      return {
+        label: m + '월',
+        sub: data ? data.books.length + '권' : '-',
+        aria: ARCHIVE_YEAR + '년 ' + m + '월' + (data ? ' 선정 도서 보기' : ' 선정 도서 없음'),
+        cls: 'arc-month ' + (!data ? 'empty' : (m === sel ? 'on' : 'has')),
+        select: () => { if (data) this.setState({ archiveMonth: m }); }
+      };
+    });
+    const selData = ARCHIVE_BOOKS[sel];
     return {
       mobileOpen: this.state.mobileOpen,
-      toggleMobile: () => this.setState(s => ({ mobileOpen: !s.mobileOpen }))
+      toggleMobile: () => this.setState(s => ({ mobileOpen: !s.mobileOpen })),
+      archiveMonths,
+      archiveSel: {
+        title: ARCHIVE_YEAR + '년 ' + sel + '월 선정 도서',
+        latest: sel === ARCHIVE_LATEST,
+        anchor: selData.anchor,
+        books: selData.books
+      }
     };
   }
 }
