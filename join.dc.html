@@ -354,19 +354,21 @@ a:hover { color: #2563eb; }
       <div style="background: #1a2060; border-radius: 24px; padding: 40px; text-align: center; display: flex; flex-direction: column; gap: 12px; justify-content: center;">
         <p style="font-size: 18px; font-weight: 700; color: rgba(147,197,253,1); letter-spacing: 0.08em; text-transform: uppercase;">월정액</p>
         <div style="font-size: clamp(62px, 9vw, 84px); font-weight: 900; color: #fff; line-height: 1;">5만원</div>
-        <p style="font-size: 20px; color: rgba(255,255,255,0.6);">/ 월 · VAT 포함</p>
+        <p style="font-size: 20px; color: rgba(255,255,255,0.6);">/ 월 · VAT 별도</p>
         <div style="background: rgba(255,255,255,0.08); border-radius: 12px; padding: 14px 20px; margin-top: 8px;">
           <p style="font-size: 18px; color: rgba(255,255,255,0.7); line-height: 1.6;">월 2권 도서 자료 · AI 프롬프트<br/>줌미팅 참여 · 노션 템플릿</p>
         </div>
       </div>
       <!-- Account + refund -->
       <div style="display: flex; flex-direction: column; gap: 16px;">
-        <div style="background: #edf1fb; border-radius: 20px; padding: 28px 24px; flex: 1;">
+        <div style="background: #edf1fb; border-radius: 20px; padding: 28px clamp(14px, 4vw, 24px); flex: 1;">
           <p style="font-size: 18px; font-weight: 700; color: #2563eb; margin-bottom: 12px; letter-spacing: 0.06em; text-transform: uppercase;">결제 계좌</p>
-          <div style="background: #fff; border-radius: 12px; padding: 16px 18px; border: 1.5px solid #e0e7ff;">
-            <p style="font-size: 17px; color: #6b7ab0; margin-bottom: 4px;">카카오뱅크</p>
-            <p style="font-size: 24px; font-weight: 800; color: #1a2060; letter-spacing: 0.04em;">3333-37-9190316</p>
-            <p style="font-size: 17px; color: #6b7ab0; margin-top: 4px;">예금주: 임헌수</p>
+          <div style="background: #fff; border-radius: 16px; padding: 22px clamp(14px, 3.6vw, 20px); border: 1.5px solid #e0e7ff; container-type: inline-size;">
+            <div style="display: inline-flex; align-items: center; background: #FFE300; border-radius: 12px; padding: 11px 16px; margin-bottom: 14px;">
+              <img src="uploads/kakaobank-logo.svg" alt="카카오뱅크" width="152" height="22" style="display: block; height: 22px; width: auto;"/>
+            </div>
+            <p style="font-size: 28px; font-size: clamp(22px, 9.3cqi, 38px); font-weight: 900; color: #1a2060; letter-spacing: 0; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums;">3333-37-9190316</p>
+            <p style="font-size: 19px; font-weight: 700; color: #4a5490; margin-top: 8px;">예금주: 임헌수</p>
           </div>
         </div>
         <div style="background: #fff5f0; border-radius: 20px; padding: 24px; border: 1.5px solid #f8d5c0;">
