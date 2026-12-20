@@ -15,6 +15,7 @@
 | `/ai` | `ai/index.html` | AI 활용 |
 | `/benefits` | `benefits/index.html` | 멤버 혜택 |
 | `/writing-school` | `writing-school/index.html` | 비즈니스 책쓰기 스쿨 |
+| `/season` | `season/index.html` | 제철행복 · 2027 4시즌제와 시즌별 독서힐링여행 (시즌 1 지리산 노고단, 시즌 2 서산) |
 | `/workation` | `workation/index.html` | 제1회 거상 워케이션 (홍천 가을 힐링 워크숍) |
 | `/join` | `join/index.html` | 내부 가입 신청서 및 가입 안내 |
 

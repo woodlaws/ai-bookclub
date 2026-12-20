@@ -82,3 +82,4 @@ a:hover { color: #2563eb; }
   .action-box p { font-size: 18px; }
   footer .page-padding { flex-direction: column; align-items: flex-start !important; gap: 18px; }
 }
+@media (max-width: 1240px) and (min-width: 769px) { .nav-desktop { gap: 14px !important; font-size: 16px !important; margin-left: 16px !important; } .nav-cta { display: none !important; } }
