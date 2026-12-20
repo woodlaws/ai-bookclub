@@ -13,7 +13,9 @@
     { "source": "/ai-use", "destination": "/ai", "permanent": true },
     { "source": "/benefits.dc.html", "destination": "/benefits", "permanent": true },
     { "source": "/join.dc.html", "destination": "/join", "permanent": true },
-    { "source": "/writing-school.dc.html", "destination": "/writing-school", "permanent": true }
+    { "source": "/writing-school.dc.html", "destination": "/writing-school", "permanent": true },
+    { "source": "/workation", "destination": "/season#hongcheon", "permanent": true },
+    { "source": "/workation/:path*", "destination": "/season#hongcheon", "permanent": true }
   ],
   "headers": [
     { "source": "/api/join", "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }] },
