@@ -157,6 +157,30 @@ a:hover { color: #2563eb; }
   .ss-timeline .d { text-align: left; }
 }
 
+/* 영감을 준 책: 김신지 『제철 행복』 */
+.ss-book-sec { word-break: keep-all; background: linear-gradient(180deg, #f3f8ef 0%, #fbfaf3 100%); border-bottom: 1px solid rgba(47,122,69,0.12); }
+.ss-book-cover { margin: 0; text-align: center; }
+.ss-book-cover a { display: block; }
+.ss-book-cover img { width: 100%; aspect-ratio: 600 / 870; object-fit: cover; border-radius: 6px 14px 14px 6px; display: block; box-shadow: -6px 0 0 rgba(0,0,0,0.06) inset, 0 22px 50px rgba(30,70,35,0.28); transform: rotate(-2deg); transition: transform .25s; }
+.ss-book-cover a:hover img { transform: rotate(0deg) translateY(-4px); }
+.ss-book-cover figcaption { margin-top: 20px; font-size: 16px; line-height: 1.5; color: #5b6b52; font-weight: 600; }
+.ss-book-eyebrow { font-size: 16px; font-weight: 800; letter-spacing: 0.14em; color: #2f7a45; margin-bottom: 12px; }
+.ss-book-lead { font-size: 21px; line-height: 1.7; color: #1a2060; font-weight: 700; margin-bottom: 12px; }
+.ss-book-lead strong { color: #2f7a45; }
+.ss-book-text { font-size: 19px; line-height: 1.8; color: #4a5490; margin-bottom: 24px; }
+.ss-book-quote { border-left: 5px solid #2f7a45; background: #fff; border-radius: 0 14px 14px 0; padding: 18px 22px; font-size: 19px; line-height: 1.7; font-weight: 700; color: #234a2e; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(30,70,35,0.08); }
+.ss-book-quote cite { display: block; margin-top: 8px; font-size: 15px; font-style: normal; font-weight: 600; color: #6b7a62; }
+.ss-book-chip { background: #e3f0dc; color: #234a2e; border-radius: 999px; padding: 8px 16px; font-size: 17px; font-weight: 700; }
+@media (max-width: 1120px) and (min-width: 769px) {
+  .ss-book { grid-template-columns: 260px 1fr !important; gap: 44px !important; }
+}
+@media (max-width: 768px) {
+  .ss-book-sec { padding-top: 52px !important; padding-bottom: 56px !important; }
+  .ss-book { grid-template-columns: 1fr !important; gap: 34px !important; }
+  .ss-book-cover { max-width: 230px; margin: 0 auto; }
+  .ss-book-lead { font-size: 19px; }
+  .ss-book-text, .ss-book-quote { font-size: 17px; }
+}
 .ss-trip em { display: block; font-style: normal; font-size: 14px; font-weight: 600; color: #6a73a8; margin-top: 4px; }
 .ss-badge { display: inline-block; align-self: flex-start; margin-top: 12px; font-size: 14px; font-weight: 800; color: #6a73a8; background: #fff; border: 1px dashed rgba(106,115,168,0.55); border-radius: 999px; padding: 6px 12px; }
 .ss-badge-ok { color: #fff; background: #1e5a32; border: 1px solid #1e5a32; }
@@ -279,6 +303,30 @@ a:hover { color: #2563eb; }
     </div>
     <div>
       <img src="../uploads/season/hero.jpg" alt="봄 벚꽃, 여름 바다, 가을 단풍, 겨울 설경이 이어지는 길을 책을 든 사람들이 함께 걷는 제철행복 일러스트" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); display: block;" />
+    </div>
+  </div>
+</section>
+
+<!-- INSPIRED BY 제철 행복 (김신지) -->
+<section id="inspired" class="ss-book-sec" style="padding: 80px 48px; scroll-margin-top: 64px;">
+  <div class="ss-book" style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 320px 1fr; gap: 64px; align-items: center;">
+    <figure class="ss-book-cover">
+      <a href="https://product.kyobobook.co.kr/detail/S000213077352" target="_blank" rel="noopener" aria-label="김신지 『제철 행복』 책 정보 보기 (교보문고)">
+        <img src="../uploads/season/jecheol-haengbok-cover.jpg" alt="김신지 에세이 『제철 행복』 표지. 초록 숲길을 걷는 사람 그림과 '가장 알맞은 시절에 건네는 스물네 번의 다정한 안부'라는 부제" />
+      </a>
+      <figcaption>김신지 『제철 행복』<br/>인플루엔셜 · 2024</figcaption>
+    </figure>
+    <div>
+      <p class="ss-book-eyebrow">INSPIRED BY 『제철 행복』</p>
+      <h2 class="ss-h2" style="margin-bottom: 22px;">1년은 24절기,<br/>한 달에 두 번의 절기를<br/><span style="color: #2f7a45;">제대로 느끼고 보내는 것</span></h2>
+      <p class="ss-book-lead">AI독서클럽의 <strong>제철행복</strong>은 김신지 작가의 에세이 『제철 행복』에서 영감을 얻었습니다.</p>
+      <p class="ss-book-text">1년은 24절기, 한 달에 두 번씩 절기가 찾아옵니다. 바쁘게 살다 보면 무심코 지나쳐 버리는 그 계절의 순간들을 책과 함께, 사람들과 함께 제대로 느끼고 보내는 것. 우리는 그것이야말로 진정한 행복의 시작이라고 믿습니다.</p>
+      <blockquote class="ss-book-quote">“한 해를 잘 보낸다는 건,<br/>계절이 지금 보여주는 풍경을 놓치지 않고 산다는 것”<cite>김신지, 『제철 행복』</cite></blockquote>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <span class="ss-book-chip">1년 = 24절기</span>
+        <span class="ss-book-chip">한 달에 두 번의 절기</span>
+        <span class="ss-book-chip">절기마다 책 한 권</span>
+      </div>
     </div>
   </div>
 </section>
