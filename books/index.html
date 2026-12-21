@@ -127,49 +127,51 @@ a:hover { color: #2563eb; }
   .archive-grid { grid-template-columns: 1fr !important; }
 }
 
-/* 월별 아카이브: 1~12월 타임라인 + 선택한 달 도서 */
-.arc-year-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-.arc-year { font-size: 26px; font-weight: 900; color: #1a2060; letter-spacing: 0.02em; }
-.arc-hint { font-size: 16px; color: #6b7ab0; }
-.arc-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; position: relative; }
-.arc-month { font-family: inherit; border-radius: 14px; padding: 14px 4px 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; border: 2px solid transparent; transition: transform 0.15s, background 0.15s; }
-.arc-month .arc-m { font-size: 19px; font-weight: 800; line-height: 1.2; }
-.arc-month .arc-sub { font-size: 13px; font-weight: 700; line-height: 1.2; }
-.arc-month.has { background: #edf1fb; color: #1a2060; cursor: pointer; }
-.arc-month.has .arc-sub { color: #2563eb; }
-.arc-month.has:hover { transform: translateY(-3px); border-color: #c7d4f5; }
-.arc-month.on { background: #1a2060; color: #fff; cursor: pointer; border-color: #1a2060; box-shadow: 0 10px 28px rgba(26,32,96,0.25); }
-.arc-month.on .arc-sub { color: #93c5fd; }
-.arc-month.empty { background: #fff; color: #b9c2e0; border: 2px dashed #dfe5f5; cursor: default; }
-.arc-month.empty .arc-sub { color: #c9d1ea; }
-.arc-panel { margin-top: 22px; background: #edf1fb; border-radius: 24px; padding: 32px; }
-.arc-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
-.arc-panel-title { font-size: 28px; font-weight: 900; color: #1a2060; }
-.arc-badge { display: inline-block; white-space: nowrap; background: #2563eb; color: #fff; border-radius: 10px; padding: 4px 12px; font-size: 14px; font-weight: 700; margin-left: 10px; vertical-align: middle; }
-.arc-more { font-size: 17px; font-weight: 700; color: #2563eb; }
-.arc-books { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.arc-book { background: #fff; border-radius: 18px; padding: 20px; display: flex; align-items: center; gap: 20px; }
-.arc-book img { width: 92px; height: 132px; object-fit: contain; background: #f7f8fc; border-radius: 6px; flex-shrink: 0; display: block; box-shadow: 0 6px 18px rgba(26,32,96,0.15); }
-.arc-book-kind { font-size: 14px; font-weight: 700; color: #2563eb; margin-bottom: 6px; }
-.arc-book-title { font-size: 22px; font-weight: 800; color: #1a2060; line-height: 1.35; margin-bottom: 6px; }
-.arc-book-tags { font-size: 16px; color: #6b7ab0; }
-@media (max-width: 1080px) {
-  .arc-month .arc-m { font-size: 16px; }
-  .arc-month .arc-sub { font-size: 12px; }
+/* 2026년 아카이브: 7개월 14권 한눈에 */
+.ar-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 26px; flex-wrap: wrap; }
+.ar-stats { display: flex; gap: 12px; }
+.ar-stats div { background: #1a2060; color: #fff; border-radius: 16px; padding: 14px 22px; text-align: center; min-width: 96px; }
+.ar-stats strong { display: block; font-size: 34px; font-weight: 900; line-height: 1.1; }
+.ar-stats span { font-size: 15px; font-weight: 700; color: #93c5fd; }
+.ar-legend { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+.ar-lg { font-size: 16px; font-weight: 700; color: #3a4590; display: inline-flex; align-items: center; gap: 8px; }
+.ar-lg::before { content: ''; width: 14px; height: 14px; border-radius: 4px; background: var(--k); }
+.ar-self { --k: #2563eb; }
+.ar-biz { --k: #CC785C; }
+.ar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
+.ar-month { background: #edf1fb; border-radius: 18px; padding: 14px 12px 16px; display: flex; flex-direction: column; }
+.ar-latest { background: #1a2060; box-shadow: 0 12px 30px rgba(26,32,96,0.25); }
+.ar-mhead { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 12px; }
+.ar-m { font-size: 22px; font-weight: 900; color: #1a2060; }
+.ar-latest .ar-m { color: #fff; }
+.ar-new { background: #2563eb; color: #fff; border-radius: 8px; padding: 2px 8px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.ar-books { display: grid; gap: 12px; }
+.ar-book { display: flex; flex-direction: column; background: #fff; border-radius: 12px; padding: 10px 10px 12px; border-top: 4px solid var(--k); transition: transform .15s, box-shadow .15s; }
+.ar-book:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(26,32,96,0.14); color: inherit; }
+.ar-cover { display: block; aspect-ratio: 3 / 4; background: #f4f6fc; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
+.ar-cover img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.ar-info { display: block; }
+.ar-num { display: block; font-size: 12px; font-weight: 800; color: var(--k); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ar-title { display: block; font-size: 16px; font-weight: 800; color: #1a2060; line-height: 1.35; word-break: keep-all; }
+@media (max-width: 1200px) and (min-width: 769px) {
+  .ar-grid { grid-template-columns: repeat(4, 1fr) !important; }
 }
 @media (max-width: 768px) {
-  .arc-months { grid-template-columns: repeat(6, 1fr) !important; gap: 6px; }
-  .arc-month { padding: 10px 2px 9px; border-radius: 12px; }
-  .arc-month .arc-m { font-size: 16px; }
-  .arc-month .arc-sub { font-size: 11px; }
-  .arc-hint { font-size: 14px; }
-  .arc-panel { padding: 20px 16px; border-radius: 18px; }
-  .arc-panel-title { font-size: 22px; }
-  .arc-books { grid-template-columns: 1fr !important; gap: 12px; }
-  .arc-book { padding: 14px; gap: 14px; }
-  .arc-book img { width: 72px !important; height: 104px !important; max-width: 72px !important; }
-  .arc-book-title { font-size: 18px; }
-  .arc-book-tags { font-size: 14px; }
+  #archive-2026 { padding-top: 52px !important; padding-bottom: 60px !important; }
+  .ar-head { margin-bottom: 18px; gap: 16px; }
+  .ar-stats div { padding: 10px 16px; min-width: 80px; }
+  .ar-stats strong { font-size: 28px; }
+  .ar-grid { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+  .ar-month { padding: 12px 8px 12px; border-radius: 14px; }
+  .ar-m { font-size: 19px; }
+  .ar-mhead { margin-bottom: 8px; }
+  .ar-books { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ar-book { padding: 6px 6px 8px; border-radius: 9px; border-top-width: 3px; }
+  .ar-cover { margin-bottom: 6px; }
+  .ar-cover img { max-width: 100% !important; height: 100% !important; }
+  .ar-num { font-size: 0; }
+  .ar-num::before { content: attr(data-n); font-size: 11px; }
+  .ar-title { font-size: 13px; }
 }
 </style>
 </helmet>
@@ -234,7 +236,77 @@ a:hover { color: #2563eb; }
     </div>
     <div style="display: flex; gap: 14px; flex-wrap: wrap;">
       <a href="#current-books" style="display: inline-flex; align-items: center; gap: 8px; background: #2563eb; color: #fff; border-radius: 10px; padding: 16px 32px; font-size: 20px; font-weight: 700; box-shadow: 0 8px 32px rgba(37,99,235,0.4);" style-hover="background:#3b72f0">이번 달 선정 도서 보기</a>
+      <a href="#archive-2026" style="display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #1a2060; border-radius: 10px; padding: 16px 32px; font-size: 20px; font-weight: 700;" style-hover="background:#dbe6ff">2026년 아카이브 한눈에 보기</a>
       <a href="/join" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid rgba(255,255,255,0.3); color: #fff; border-radius: 10px; padding: 16px 32px; font-size: 20px; font-weight: 700;" style-hover="border-color:rgba(255,255,255,0.7)">가입 안내 보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2026 ARCHIVE: 한눈에 보는 2026년 선정 도서 14권 -->
+<section id="archive-2026" style="background: #fff; padding: 72px 48px 80px; scroll-margin-top: 64px;">
+  <div class="page-padding" style="max-width: 1340px; margin: 0 auto;">
+    <div class="ar-head">
+      <div>
+        <p style="font-size: 17px; font-weight: 700; letter-spacing: 0.12em; color: #2563eb; margin-bottom: 12px;">2026 ARCHIVE</p>
+        <h2 style="font-size: clamp(30px, 4vw, 48px); font-weight: 900; color: #1a2060; line-height: 1.25; margin-bottom: 12px;">2026년 아카이브</h2>
+        <p style="font-size: 20px; color: #5a6490; line-height: 1.7;">2026년 6월 첫 선정부터 12월까지, AI 독서클럽이 함께 읽은 책을 한 화면에 모았습니다.<br/>표지를 누르면 그 책의 자세한 소개로 이동합니다.</p>
+      </div>
+      <div class="ar-stats">
+        <div><strong>7</strong><span>개월</span></div>
+        <div><strong>14</strong><span>권</span></div>
+      </div>
+    </div>
+    <div class="ar-legend"><span class="ar-lg ar-self">나를 바꾸는 책 · 자기계발서</span><span class="ar-lg ar-biz">사업을 바꾸는 책 · 실전 활용서</span></div>
+    <div class="ar-grid">
+      <div class="ar-month">
+        <p class="ar-mhead"><span class="ar-m">6월</span></p>
+        <div class="ar-books">
+          <a class="ar-book ar-self" href="#june-2026"><span class="ar-cover"><img src="../uploads/원씽.png" alt="원씽 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="01">01 · 나를 바꾸는 책</span><span class="ar-title">원씽</span></span></a>
+          <a class="ar-book ar-biz" href="#june-2026"><span class="ar-cover"><img src="../uploads/AEO.GEO생존전략.png" alt="AEO.GEO 생존 전략 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="02">02 · 사업을 바꾸는 책</span><span class="ar-title">AEO.GEO 생존 전략</span></span></a>
+        </div>
+      </div>
+      <div class="ar-month">
+        <p class="ar-mhead"><span class="ar-m">7월</span></p>
+        <div class="ar-books">
+          <a class="ar-book ar-self" href="#july-2026"><span class="ar-cover"><img src="../uploads/아주작은습관의힘.jfif" alt="아주 작은 습관의 힘 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="03">03 · 나를 바꾸는 책</span><span class="ar-title">아주 작은 습관의 힘</span></span></a>
+          <a class="ar-book ar-biz" href="#july-2026"><span class="ar-cover"><img src="../uploads/AI상위노출.png" alt="AI상위노출 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="04">04 · 사업을 바꾸는 책</span><span class="ar-title">AI상위노출</span></span></a>
+        </div>
+      </div>
+      <div class="ar-month">
+        <p class="ar-mhead"><span class="ar-m">8월</span></p>
+        <div class="ar-books">
+          <a class="ar-book ar-self" href="#august-2026"><span class="ar-cover"><img src="../uploads/퓨처셀프.jpg" alt="퓨처셀프 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="05">05 · 나를 바꾸는 책</span><span class="ar-title">퓨처셀프</span></span></a>
+          <a class="ar-book ar-biz" href="#august-2026"><span class="ar-cover"><img src="../uploads/AI가선택하는브랜드의미밀.jpg" alt="AI가 선택하는 브랜드의 비밀, AEO 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="06">06 · 사업을 바꾸는 책</span><span class="ar-title">AI가 선택하는 브랜드의 비밀, AEO</span></span></a>
+        </div>
+      </div>
+      <div class="ar-month">
+        <p class="ar-mhead"><span class="ar-m">9월</span></p>
+        <div class="ar-books">
+          <a class="ar-book ar-self" href="#september-2026"><span class="ar-cover"><img src="../uploads/7.결단.jpg" alt="결단 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="07">07 · 나를 바꾸는 책</span><span class="ar-title">결단</span></span></a>
+          <a class="ar-book ar-biz" href="#september-2026"><span class="ar-cover"><img src="../uploads/8.제로클릭.jpg" alt="제로클릭 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="08">08 · 사업을 바꾸는 책</span><span class="ar-title">제로클릭</span></span></a>
+        </div>
+      </div>
+      <div class="ar-month">
+        <p class="ar-mhead"><span class="ar-m">10월</span></p>
+        <div class="ar-books">
+          <a class="ar-book ar-self" href="/books/leverage"><span class="ar-cover"><img src="../uploads/9.레버리지.jpg" alt="레버리지 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="09">09 · 나를 바꾸는 책</span><span class="ar-title">레버리지</span></span></a>
+          <a class="ar-book ar-biz" href="/books/trend-korea-2027"><span class="ar-cover"><img src="../uploads/10.트렌드코리아2027.jpg" alt="트렌드 코리아 2027 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="10">10 · 사업을 바꾸는 책</span><span class="ar-title">트렌드 코리아 2027</span></span></a>
+        </div>
+      </div>
+      <div class="ar-month">
+        <p class="ar-mhead"><span class="ar-m">11월</span></p>
+        <div class="ar-books">
+          <a class="ar-book ar-self" href="/books/business-philosophy"><span class="ar-cover"><img src="../uploads/11-business-philosophy.jpg" alt="사업의 철학 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="11">11 · 나를 바꾸는 책</span><span class="ar-title">사업의 철학</span></span></a>
+          <a class="ar-book ar-biz" href="/books/search-is-over-aeo-geo"><span class="ar-cover"><img src="../uploads/12-search-is-over-aeo-geo.jpg" alt="검색은 끝났다 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="12">12 · 사업을 바꾸는 책</span><span class="ar-title">검색은 끝났다</span></span></a>
+        </div>
+      </div>
+      <div class="ar-month ar-latest">
+        <p class="ar-mhead"><span class="ar-m">12월</span><span class="ar-new">이번 달</span></p>
+        <div class="ar-books">
+          <a class="ar-book ar-self" href="/books/okr-john-doerr"><span class="ar-cover"><img src="../uploads/13-okr-john-doerr.jpg" alt="OKR 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="13">13 · 나를 바꾸는 책</span><span class="ar-title">OKR</span></span></a>
+          <a class="ar-book ar-biz" href="/books/brand-ai-language"><span class="ar-cover"><img src="../uploads/14-brand-ai-language.jpg" alt="브랜드, AI의 언어로 말하라 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="14">14 · 사업을 바꾸는 책</span><span class="ar-title">브랜드, AI의 언어로 말하라</span></span></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -756,47 +828,6 @@ a:hover { color: #2563eb; }
   </div>
 </section>
 
-<!-- MONTHLY ARCHIVE -->
-<section style="background: #fff; padding: 80px 48px;">
-  <div class="page-padding" style="max-width: 1340px; margin: 0 auto;">
-    <div style="text-align: center; margin-bottom: 52px;">
-      <p style="font-size: 17px; font-weight: 700; letter-spacing: 0.12em; color: #2563eb; margin-bottom: 12px; text-transform: uppercase;">Book Archive</p>
-      <h2 style="font-size: clamp(30px, 4vw, 48px); font-weight: 900; color: #1a2060; line-height: 1.25; margin-bottom: 14px;">월별 선정 도서 아카이브</h2>
-      <p style="font-size: 21px; color: #5a6490; line-height: 1.7;">매달 선정된 책은 이곳에 계속 쌓입니다.<br/>시간이 지날수록 AI 독서클럽의 지식 아카이브가 만들어집니다.</p>
-    </div>
-    <div class="arc-year-row">
-      <span class="arc-year">2026년</span>
-      <span class="arc-hint">월을 누르면 그 달의 선정 도서가 아래에 나옵니다</span>
-    </div>
-    <div class="arc-months">
-      <sc-for list="{{ archiveMonths }}" as="m" hint-placeholder-count="12">
-        <button type="button" class="{{ m.cls }}" onClick="{{ m.select }}" aria-label="{{ m.aria }}">
-          <span class="arc-m">{{ m.label }}</span>
-          <span class="arc-sub">{{ m.sub }}</span>
-        </button>
-      </sc-for>
-    </div>
-    <div class="arc-panel">
-      <div class="arc-panel-head">
-        <p class="arc-panel-title">{{ archiveSel.title }}<sc-if value="{{ archiveSel.latest }}" hint-placeholder-val="{{ true }}"><span class="arc-badge">최신 선정</span></sc-if></p>
-        <a class="arc-more" href="{{ archiveSel.anchor }}">이 달 도서 자세히 보기 ↓</a>
-      </div>
-      <div class="arc-books">
-        <sc-for list="{{ archiveSel.books }}" as="b" hint-placeholder-count="2">
-          <a class="arc-book" href="{{ archiveSel.anchor }}">
-            <img src="{{ b.img }}" alt="{{ b.title }}" />
-            <div>
-              <p class="arc-book-kind">{{ b.kind }}</p>
-              <p class="arc-book-title">{{ b.title }}</p>
-              <p class="arc-book-tags">{{ b.tags }}</p>
-            </div>
-          </a>
-        </sc-for>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- FINAL CTA -->
 <section style="background: linear-gradient(135deg, #0f1640 0%, #1a2060 50%, #1e3a8a 100%); padding: 100px 48px; text-align: center; position: relative; overflow: hidden;">
   <div style="position: absolute; inset: 0; background: radial-gradient(circle at 70% 50%, rgba(37,99,235,0.2) 0%, transparent 60%); pointer-events: none;"></div>
@@ -830,65 +861,12 @@ a:hover { color: #2563eb; }
 
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const ARCHIVE_YEAR = 2026;
-const ARCHIVE_BOOKS = {
-  6: { anchor: '#june-2026', books: [
-    { kind: 'Book 01 · 자기계발서', title: '원씽', tags: '자기계발 · 집중', img: '../uploads/원씽.png' },
-    { kind: 'Book 02 · 실전 활용서', title: 'AEO.GEO 생존 전략', tags: 'AI 검색 · 콘텐츠', img: '../uploads/AEO.GEO생존전략.png' }
-  ] },
-  7: { anchor: '#july-2026', books: [
-    { kind: 'Book 01 · 자기계발서', title: '아주 작은 습관의 힘', tags: '자기계발 · 습관 형성', img: '../uploads/아주작은습관의힘.jfif' },
-    { kind: 'Book 02 · 실전 활용서', title: 'AI상위노출', tags: '마케팅 · AI 검색', img: '../uploads/AI상위노출.png' }
-  ] },
-  8: { anchor: '#august-2026', books: [
-    { kind: 'Book 01 · 자기계발서', title: '퓨처셀프', tags: '자기계발 · 미래 정체성', img: '../uploads/퓨처셀프.jpg' },
-    { kind: 'Book 02 · 실전 활용서', title: 'AI가 선택하는 브랜드의 비밀, AEO', tags: '마케팅 · AI 검색 · AEO', img: '../uploads/AI가선택하는브랜드의미밀.jpg' }
-  ] },
-  9: { anchor: '#september-2026', books: [
-    { kind: 'Book 01 · 자기계발서', title: '결단', tags: '결단력 · 실행력', img: '../uploads/7.결단.jpg' },
-    { kind: 'Book 02 · 실전 활용서', title: '제로클릭', tags: 'AI 검색 · GEO', img: '../uploads/8.제로클릭.jpg' }
-  ] },
-  10: { anchor: '#october-2026', books: [
-    { kind: 'Book 01 · 자기계발서', title: '레버리지', tags: '시간 · 강점 · 시스템', img: '../uploads/9.레버리지.jpg' },
-    { kind: 'Book 02 · 실전 활용서', title: '트렌드 코리아 2027', tags: '고객 · 시장 · 사업 실험', img: '../uploads/10.트렌드코리아2027.jpg' }
-  ] },
-  11: { anchor: '#november-2026', books: [
-    { kind: 'Book 01 · 자기계발서', title: '사업의 철학', tags: '사업 시스템 · 매뉴얼', img: '../uploads/11-business-philosophy.jpg' },
-    { kind: 'Book 02 · 실전 활용서', title: '검색은 끝났다', tags: 'AEO · GEO 마케팅', img: '../uploads/12-search-is-over-aeo-geo.jpg' }
-  ] },
-  12: { anchor: '#december-2026', books: [
-    { kind: 'Book 01 · 자기계발서', title: 'OKR', tags: '목표 설정 · 실행', img: '../uploads/13-okr-john-doerr.jpg' },
-    { kind: 'Book 02 · 실전 활용서', title: '브랜드, AI의 언어로 말하라', tags: 'AI 브랜딩 · GEO', img: '../uploads/14-brand-ai-language.jpg' }
-  ] }
-};
-const ARCHIVE_LATEST = Math.max(...Object.keys(ARCHIVE_BOOKS).map(Number));
-
 class Component extends DCLogic {
-  state = { mobileOpen: false, archiveMonth: ARCHIVE_LATEST };
+  state = { mobileOpen: false };
   renderVals() {
-    const sel = this.state.archiveMonth;
-    const archiveMonths = Array.from({ length: 12 }, (_, i) => {
-      const m = i + 1;
-      const data = ARCHIVE_BOOKS[m];
-      return {
-        label: m + '월',
-        sub: data ? data.books.length + '권' : '-',
-        aria: ARCHIVE_YEAR + '년 ' + m + '월' + (data ? ' 선정 도서 보기' : ' 선정 도서 없음'),
-        cls: 'arc-month ' + (!data ? 'empty' : (m === sel ? 'on' : 'has')),
-        select: () => { if (data) this.setState({ archiveMonth: m }); }
-      };
-    });
-    const selData = ARCHIVE_BOOKS[sel];
     return {
       mobileOpen: this.state.mobileOpen,
-      toggleMobile: () => this.setState(s => ({ mobileOpen: !s.mobileOpen })),
-      archiveMonths,
-      archiveSel: {
-        title: ARCHIVE_YEAR + '년 ' + sel + '월 선정 도서',
-        latest: sel === ARCHIVE_LATEST,
-        anchor: selData.anchor,
-        books: selData.books
-      }
+      toggleMobile: () => this.setState(s => ({ mobileOpen: !s.mobileOpen }))
     };
   }
 }
