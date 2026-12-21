@@ -128,7 +128,7 @@ a:hover { color: #2563eb; }
 }
 
 /* 2026년 아카이브: 7개월 14권 한눈에 */
-.ar-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 26px; flex-wrap: wrap; }
+.ar-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 18px; flex-wrap: wrap; }
 .ar-stats { display: flex; gap: 12px; }
 .ar-stats div { background: #1a2060; color: #fff; border-radius: 16px; padding: 14px 22px; text-align: center; min-width: 96px; }
 .ar-stats strong { display: block; font-size: 34px; font-weight: 900; line-height: 1.1; }
@@ -141,14 +141,14 @@ a:hover { color: #2563eb; }
 .ar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
 .ar-month { background: #edf1fb; border-radius: 18px; padding: 14px 12px 16px; display: flex; flex-direction: column; }
 .ar-latest { background: #1a2060; box-shadow: 0 12px 30px rgba(26,32,96,0.25); }
-.ar-mhead { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 12px; }
+.ar-mhead { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 10px; }
 .ar-m { font-size: 22px; font-weight: 900; color: #1a2060; }
 .ar-latest .ar-m { color: #fff; }
 .ar-new { background: #2563eb; color: #fff; border-radius: 8px; padding: 2px 8px; font-size: 13px; font-weight: 800; white-space: nowrap; }
-.ar-books { display: grid; gap: 12px; }
-.ar-book { display: flex; flex-direction: column; background: #fff; border-radius: 12px; padding: 10px 10px 12px; border-top: 4px solid var(--k); transition: transform .15s, box-shadow .15s; }
+.ar-books { display: grid; gap: 10px; }
+.ar-book { display: flex; flex-direction: column; background: #fff; border-radius: 12px; padding: 8px 8px 10px; border-top: 4px solid var(--k); transition: transform .15s, box-shadow .15s; }
 .ar-book:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(26,32,96,0.14); color: inherit; }
-.ar-cover { display: block; aspect-ratio: 3 / 4; background: #f4f6fc; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
+.ar-cover { display: block; aspect-ratio: 5 / 6; background: #f4f6fc; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
 .ar-cover img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .ar-info { display: block; }
 .ar-num { display: block; font-size: 12px; font-weight: 800; color: var(--k); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -157,21 +157,24 @@ a:hover { color: #2563eb; }
   .ar-grid { grid-template-columns: repeat(4, 1fr) !important; }
 }
 @media (max-width: 768px) {
-  #archive-2026 { padding-top: 52px !important; padding-bottom: 60px !important; }
-  .ar-head { margin-bottom: 18px; gap: 16px; }
+  #archive-2026 { padding-top: 48px !important; padding-bottom: 56px !important; }
+  .ar-head { margin-bottom: 16px; gap: 16px; }
   .ar-stats div { padding: 10px 16px; min-width: 80px; }
   .ar-stats strong { font-size: 28px; }
-  .ar-grid { grid-template-columns: 1fr 1fr !important; gap: 10px; }
-  .ar-month { padding: 12px 8px 12px; border-radius: 14px; }
-  .ar-m { font-size: 19px; }
-  .ar-mhead { margin-bottom: 8px; }
-  .ar-books { grid-template-columns: 1fr 1fr; gap: 6px; }
-  .ar-book { padding: 6px 6px 8px; border-radius: 9px; border-top-width: 3px; }
-  .ar-cover { margin-bottom: 6px; }
+  .ar-legend { gap: 6px 14px; margin-bottom: 14px; }
+  .ar-lg { font-size: 14px; }
+  .ar-grid { grid-template-columns: 1fr !important; gap: 8px; }
+  .ar-month { flex-direction: row; align-items: stretch; gap: 8px; padding: 8px; border-radius: 14px; }
+  .ar-mhead { flex-direction: column; justify-content: center; width: 44px; flex-shrink: 0; margin: 0; gap: 4px; }
+  .ar-m { font-size: 17px; }
+  .ar-new { font-size: 10px; padding: 2px 4px; }
+  .ar-books { flex: 1; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ar-book { flex-direction: row; align-items: center; gap: 8px; padding: 6px; border-radius: 9px; border-top: 0; border-left: 3px solid var(--k); }
+  .ar-cover { width: 46px; flex-shrink: 0; aspect-ratio: 2 / 3; margin: 0; }
   .ar-cover img { max-width: 100% !important; height: 100% !important; }
-  .ar-num { font-size: 0; }
-  .ar-num::before { content: attr(data-n); font-size: 11px; }
-  .ar-title { font-size: 13px; }
+  .ar-info { min-width: 0; }
+  .ar-num { font-size: 11px; margin-bottom: 2px; }
+  .ar-title { font-size: 13px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 }
 </style>
 </helmet>
@@ -243,13 +246,13 @@ a:hover { color: #2563eb; }
 </section>
 
 <!-- 2026 ARCHIVE: 한눈에 보는 2026년 선정 도서 14권 -->
-<section id="archive-2026" style="background: #fff; padding: 72px 48px 80px; scroll-margin-top: 64px;">
+<section id="archive-2026" style="background: #fff; padding: 56px 48px 64px; scroll-margin-top: 64px;">
   <div class="page-padding" style="max-width: 1340px; margin: 0 auto;">
     <div class="ar-head">
       <div>
         <p style="font-size: 17px; font-weight: 700; letter-spacing: 0.12em; color: #2563eb; margin-bottom: 12px;">2026 ARCHIVE</p>
         <h2 style="font-size: clamp(30px, 4vw, 48px); font-weight: 900; color: #1a2060; line-height: 1.25; margin-bottom: 12px;">2026년 아카이브</h2>
-        <p style="font-size: 20px; color: #5a6490; line-height: 1.7;">2026년 6월 첫 선정부터 12월까지, AI 독서클럽이 함께 읽은 책을 한 화면에 모았습니다.<br/>표지를 누르면 그 책의 자세한 소개로 이동합니다.</p>
+        <p style="font-size: 20px; color: #5a6490; line-height: 1.7;">2026년 6월 첫 선정부터 12월까지, 함께 읽은 14권을 한 화면에 모았습니다. 표지를 누르면 자세한 소개로 이동합니다.</p>
       </div>
       <div class="ar-stats">
         <div><strong>7</strong><span>개월</span></div>
@@ -261,50 +264,50 @@ a:hover { color: #2563eb; }
       <div class="ar-month">
         <p class="ar-mhead"><span class="ar-m">6월</span></p>
         <div class="ar-books">
-          <a class="ar-book ar-self" href="#june-2026"><span class="ar-cover"><img src="../uploads/원씽.png" alt="원씽 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="01">01 · 나를 바꾸는 책</span><span class="ar-title">원씽</span></span></a>
-          <a class="ar-book ar-biz" href="#june-2026"><span class="ar-cover"><img src="../uploads/AEO.GEO생존전략.png" alt="AEO.GEO 생존 전략 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="02">02 · 사업을 바꾸는 책</span><span class="ar-title">AEO.GEO 생존 전략</span></span></a>
+          <a class="ar-book ar-self" href="#june-2026"><span class="ar-cover"><img src="../uploads/원씽.png" alt="원씽 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num">01 · 나를 바꾸는 책</span><span class="ar-title">원씽</span></span></a>
+          <a class="ar-book ar-biz" href="#june-2026"><span class="ar-cover"><img src="../uploads/AEO.GEO생존전략.png" alt="AEO.GEO 생존 전략 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num">02 · 사업을 바꾸는 책</span><span class="ar-title">AEO.GEO 생존 전략</span></span></a>
         </div>
       </div>
       <div class="ar-month">
         <p class="ar-mhead"><span class="ar-m">7월</span></p>
         <div class="ar-books">
-          <a class="ar-book ar-self" href="#july-2026"><span class="ar-cover"><img src="../uploads/아주작은습관의힘.jfif" alt="아주 작은 습관의 힘 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="03">03 · 나를 바꾸는 책</span><span class="ar-title">아주 작은 습관의 힘</span></span></a>
-          <a class="ar-book ar-biz" href="#july-2026"><span class="ar-cover"><img src="../uploads/AI상위노출.png" alt="AI상위노출 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="04">04 · 사업을 바꾸는 책</span><span class="ar-title">AI상위노출</span></span></a>
+          <a class="ar-book ar-self" href="#july-2026"><span class="ar-cover"><img src="../uploads/아주작은습관의힘.jfif" alt="아주 작은 습관의 힘 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num">03 · 나를 바꾸는 책</span><span class="ar-title">아주 작은 습관의 힘</span></span></a>
+          <a class="ar-book ar-biz" href="#july-2026"><span class="ar-cover"><img src="../uploads/AI상위노출.png" alt="AI상위노출 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num">04 · 사업을 바꾸는 책</span><span class="ar-title">AI상위노출</span></span></a>
         </div>
       </div>
       <div class="ar-month">
         <p class="ar-mhead"><span class="ar-m">8월</span></p>
         <div class="ar-books">
-          <a class="ar-book ar-self" href="#august-2026"><span class="ar-cover"><img src="../uploads/퓨처셀프.jpg" alt="퓨처셀프 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="05">05 · 나를 바꾸는 책</span><span class="ar-title">퓨처셀프</span></span></a>
-          <a class="ar-book ar-biz" href="#august-2026"><span class="ar-cover"><img src="../uploads/AI가선택하는브랜드의미밀.jpg" alt="AI가 선택하는 브랜드의 비밀, AEO 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="06">06 · 사업을 바꾸는 책</span><span class="ar-title">AI가 선택하는 브랜드의 비밀, AEO</span></span></a>
+          <a class="ar-book ar-self" href="#august-2026"><span class="ar-cover"><img src="../uploads/퓨처셀프.jpg" alt="퓨처셀프 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num">05 · 나를 바꾸는 책</span><span class="ar-title">퓨처셀프</span></span></a>
+          <a class="ar-book ar-biz" href="#august-2026"><span class="ar-cover"><img src="../uploads/AI가선택하는브랜드의미밀.jpg" alt="AI가 선택하는 브랜드의 비밀, AEO 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num">06 · 사업을 바꾸는 책</span><span class="ar-title">AI가 선택하는 브랜드의 비밀, AEO</span></span></a>
         </div>
       </div>
       <div class="ar-month">
         <p class="ar-mhead"><span class="ar-m">9월</span></p>
         <div class="ar-books">
-          <a class="ar-book ar-self" href="#september-2026"><span class="ar-cover"><img src="../uploads/7.결단.jpg" alt="결단 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="07">07 · 나를 바꾸는 책</span><span class="ar-title">결단</span></span></a>
-          <a class="ar-book ar-biz" href="#september-2026"><span class="ar-cover"><img src="../uploads/8.제로클릭.jpg" alt="제로클릭 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="08">08 · 사업을 바꾸는 책</span><span class="ar-title">제로클릭</span></span></a>
+          <a class="ar-book ar-self" href="#september-2026"><span class="ar-cover"><img src="../uploads/7.결단.jpg" alt="결단 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num">07 · 나를 바꾸는 책</span><span class="ar-title">결단</span></span></a>
+          <a class="ar-book ar-biz" href="#september-2026"><span class="ar-cover"><img src="../uploads/8.제로클릭.jpg" alt="제로클릭 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num">08 · 사업을 바꾸는 책</span><span class="ar-title">제로클릭</span></span></a>
         </div>
       </div>
       <div class="ar-month">
         <p class="ar-mhead"><span class="ar-m">10월</span></p>
         <div class="ar-books">
-          <a class="ar-book ar-self" href="/books/leverage"><span class="ar-cover"><img src="../uploads/9.레버리지.jpg" alt="레버리지 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="09">09 · 나를 바꾸는 책</span><span class="ar-title">레버리지</span></span></a>
-          <a class="ar-book ar-biz" href="/books/trend-korea-2027"><span class="ar-cover"><img src="../uploads/10.트렌드코리아2027.jpg" alt="트렌드 코리아 2027 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="10">10 · 사업을 바꾸는 책</span><span class="ar-title">트렌드 코리아 2027</span></span></a>
+          <a class="ar-book ar-self" href="/books/leverage"><span class="ar-cover"><img src="../uploads/9.레버리지.jpg" alt="레버리지 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num">09 · 나를 바꾸는 책</span><span class="ar-title">레버리지</span></span></a>
+          <a class="ar-book ar-biz" href="/books/trend-korea-2027"><span class="ar-cover"><img src="../uploads/10.트렌드코리아2027.jpg" alt="트렌드 코리아 2027 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num">10 · 사업을 바꾸는 책</span><span class="ar-title">트렌드 코리아 2027</span></span></a>
         </div>
       </div>
       <div class="ar-month">
         <p class="ar-mhead"><span class="ar-m">11월</span></p>
         <div class="ar-books">
-          <a class="ar-book ar-self" href="/books/business-philosophy"><span class="ar-cover"><img src="../uploads/11-business-philosophy.jpg" alt="사업의 철학 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="11">11 · 나를 바꾸는 책</span><span class="ar-title">사업의 철학</span></span></a>
-          <a class="ar-book ar-biz" href="/books/search-is-over-aeo-geo"><span class="ar-cover"><img src="../uploads/12-search-is-over-aeo-geo.jpg" alt="검색은 끝났다 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="12">12 · 사업을 바꾸는 책</span><span class="ar-title">검색은 끝났다</span></span></a>
+          <a class="ar-book ar-self" href="/books/business-philosophy"><span class="ar-cover"><img src="../uploads/11-business-philosophy.jpg" alt="사업의 철학 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num">11 · 나를 바꾸는 책</span><span class="ar-title">사업의 철학</span></span></a>
+          <a class="ar-book ar-biz" href="/books/search-is-over-aeo-geo"><span class="ar-cover"><img src="../uploads/12-search-is-over-aeo-geo.jpg" alt="검색은 끝났다 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num">12 · 사업을 바꾸는 책</span><span class="ar-title">검색은 끝났다</span></span></a>
         </div>
       </div>
       <div class="ar-month ar-latest">
         <p class="ar-mhead"><span class="ar-m">12월</span><span class="ar-new">이번 달</span></p>
         <div class="ar-books">
-          <a class="ar-book ar-self" href="/books/okr-john-doerr"><span class="ar-cover"><img src="../uploads/13-okr-john-doerr.jpg" alt="OKR 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="13">13 · 나를 바꾸는 책</span><span class="ar-title">OKR</span></span></a>
-          <a class="ar-book ar-biz" href="/books/brand-ai-language"><span class="ar-cover"><img src="../uploads/14-brand-ai-language.jpg" alt="브랜드, AI의 언어로 말하라 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num" data-n="14">14 · 사업을 바꾸는 책</span><span class="ar-title">브랜드, AI의 언어로 말하라</span></span></a>
+          <a class="ar-book ar-self" href="/books/okr-john-doerr"><span class="ar-cover"><img src="../uploads/13-okr-john-doerr.jpg" alt="OKR 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num">13 · 나를 바꾸는 책</span><span class="ar-title">OKR</span></span></a>
+          <a class="ar-book ar-biz" href="/books/brand-ai-language"><span class="ar-cover"><img src="../uploads/14-brand-ai-language.jpg" alt="브랜드, AI의 언어로 말하라 표지" loading="lazy" /></span><span class="ar-info"><span class="ar-num">14 · 사업을 바꾸는 책</span><span class="ar-title">브랜드, AI의 언어로 말하라</span></span></a>
         </div>
       </div>
     </div>
