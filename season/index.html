@@ -237,6 +237,41 @@ a:hover { color: #2563eb; }
   .tp-steps .t, .tp-steps .x { font-size: 16px; }
   .tp-day h4 { font-size: 17px; padding: 8px 16px; }
 }
+
+/* 24절기 원형표 */
+.sj-sec { word-break: keep-all; background: #fffdf7; border-bottom: 1px solid rgba(47,122,69,0.12); }
+.sj-wheel { max-width: 780px; margin: 0 auto; }
+.sj-svg { width: 100%; height: auto; display: block; font-family: inherit; }
+.sj-season { font-size: 40px; font-weight: 900; }
+.sj-season-hz { font-size: 26px; font-weight: 700; opacity: 0.75; }
+.sj-month { font-size: 20px; font-weight: 900; fill: #fff; }
+.sj-icon { font-size: 30px; }
+.sj-date { font-size: 24px; font-weight: 900; fill: #333a52; }
+.sj-term { font-size: 27px; font-weight: 900; fill: #1f2433; }
+.sj-hz { font-size: 19px; font-weight: 700; fill: #3b4155; }
+.sj-key { font-size: 30px; }
+.sj-center { font-size: 26px; font-weight: 900; fill: #fff; }
+.sj-center-hz { font-size: 14px; font-weight: 700; fill: #fff3dc; letter-spacing: 1px; }
+.sj-note { text-align: center; font-size: 16px; line-height: 1.7; color: #6a6450; margin: 22px auto 0; max-width: 760px; }
+.sj-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
+.sj-col { background: var(--bg); border-radius: 18px; padding: 20px 18px 14px; border-top: 5px solid var(--c); }
+.sj-col h3 { font-size: 22px; font-weight: 900; color: var(--c); margin-bottom: 10px; }
+.sj-col h3 i, .sj-col .n i { font-style: normal; font-weight: 600; opacity: 0.75; }
+.sj-col ul { list-style: none; }
+.sj-col li { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; padding: 9px 0; border-top: 1px dashed rgba(0,0,0,0.1); }
+.sj-col li:first-child { border-top: 0; }
+.sj-col .n { font-size: 17px; color: #1f2433; }
+.sj-col .n b { font-weight: 900; }
+.sj-col .d { font-size: 15px; font-weight: 800; color: var(--c); text-align: right; align-self: center; }
+.sj-col .m { grid-column: 1 / -1; font-size: 15px; color: #5d6275; margin-top: 2px; }
+.sj-col li.key { background: rgba(255,255,255,0.6); border-radius: 10px; padding-left: 8px; padding-right: 8px; margin: 0 -8px; }
+@media (max-width: 1120px) { .sj-list { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) {
+  .sj-sec { padding-top: 52px !important; padding-bottom: 56px !important; padding-left: 16px !important; padding-right: 16px !important; }
+  .sj-list { grid-template-columns: 1fr; margin-top: 32px; }
+  .sj-note { font-size: 15px; }
+}
+/* 24절기 원형표 끝 */
 </style>
 </helmet>
 
@@ -330,6 +365,226 @@ a:hover { color: #2563eb; }
     </div>
   </div>
 </section>
+
+<!-- 24절기 원형표 -->
+<section id="solar-terms" class="sj-sec" style="padding: 80px 48px; scroll-margin-top: 64px;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <p class="ss-eyebrow" style="text-align: center;">24 SOLAR TERMS · 二十四節氣</p>
+    <h2 class="ss-h2" style="text-align: center; margin-bottom: 18px;">한 달에 두 번 찾아오는<br/>24절기 한눈에 보기</h2>
+    <p style="font-size: 19px; line-height: 1.8; color: #4a5490; text-align: center; max-width: 820px; margin: 0 auto 40px;">해가 지나는 길을 15일 간격으로 나눈 것이 24절기입니다. 입춘(立春)에서 시작해 대한(大寒)으로 한 해가 끝납니다.</p>
+    <div class="sj-wheel">
+      <svg class="sj-svg" viewBox="-500 -500 1000 1000" role="img" aria-labelledby="sj-title sj-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="sj-title">24절기 원형표</title>
+      <desc id="sj-desc">봄 입춘부터 겨울 대한까지 24절기를 한글, 한자, 양력 날짜(무렵)로 보여 주는 원형표</desc>
+      <defs><radialGradient id="sj-sun" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd36b"/><stop offset="0.6" stop-color="#f08a24"/><stop offset="1" stop-color="#d9541a"/></radialGradient></defs>
+      <path d="M0 -205A205 205 0 0 1 205 0L62 0A62 62 0 0 0 0 -62Z" fill="#f1f5d8" stroke="#fff" stroke-width="4"/>
+      <text x="97.58" y="-85.58" text-anchor="middle" class="sj-season" fill="#2f6b3a">봄<tspan class="sj-season-hz" dx="6">春</tspan></text>
+      <path d="M205 0A205 205 0 0 1 0 205L0 62A62 62 0 0 0 62 0Z" fill="#f6ecf4" stroke="#fff" stroke-width="4"/>
+      <text x="97.58" y="109.58" text-anchor="middle" class="sj-season" fill="#a33a4a">여름<tspan class="sj-season-hz" dx="6">夏</tspan></text>
+      <path d="M0 205A205 205 0 0 1 -205 0L-62 0A62 62 0 0 0 0 62Z" fill="#fdf3d4" stroke="#fff" stroke-width="4"/>
+      <text x="-97.58" y="109.58" text-anchor="middle" class="sj-season" fill="#a65a12">가을<tspan class="sj-season-hz" dx="6">秋</tspan></text>
+      <path d="M-205 0A205 205 0 0 1 0 -205L0 -62A62 62 0 0 0 -62 0Z" fill="#e7eaf7" stroke="#fff" stroke-width="4"/>
+      <text x="-97.58" y="-85.58" text-anchor="middle" class="sj-season" fill="#3d4592">겨울<tspan class="sj-season-hz" dx="6">冬</tspan></text>
+      <path d="M0 -245A245 245 0 0 1 122.5 -212.18L102.5 -177.54A205 205 0 0 0 0 -205Z" fill="#c9dc8f" stroke="#fff" stroke-width="3"/>
+      <text x="58.23" y="-217.33" transform="rotate(15 58.23 -217.33)" text-anchor="middle" dominant-baseline="central" class="sj-month">2월</text>
+      <path d="M122.5 -212.18A245 245 0 0 1 212.18 -122.5L177.54 -102.5A205 205 0 0 0 102.5 -177.54Z" fill="#c9dc8f" stroke="#fff" stroke-width="3"/>
+      <text x="159.1" y="-159.1" transform="rotate(45 159.1 -159.1)" text-anchor="middle" dominant-baseline="central" class="sj-month">3월</text>
+      <path d="M212.18 -122.5A245 245 0 0 1 245 0L205 0A205 205 0 0 0 177.54 -102.5Z" fill="#c9dc8f" stroke="#fff" stroke-width="3"/>
+      <text x="217.33" y="-58.23" transform="rotate(75 217.33 -58.23)" text-anchor="middle" dominant-baseline="central" class="sj-month">4월</text>
+      <path d="M245 0A245 245 0 0 1 212.18 122.5L177.54 102.5A205 205 0 0 0 205 0Z" fill="#ec9aa8" stroke="#fff" stroke-width="3"/>
+      <text x="217.33" y="58.23" transform="rotate(285 217.33 58.23)" text-anchor="middle" dominant-baseline="central" class="sj-month">5월</text>
+      <path d="M212.18 122.5A245 245 0 0 1 122.5 212.18L102.5 177.54A205 205 0 0 0 177.54 102.5Z" fill="#ec9aa8" stroke="#fff" stroke-width="3"/>
+      <text x="159.1" y="159.1" transform="rotate(315 159.1 159.1)" text-anchor="middle" dominant-baseline="central" class="sj-month">6월</text>
+      <path d="M122.5 212.18A245 245 0 0 1 0 245L0 205A205 205 0 0 0 102.5 177.54Z" fill="#ec9aa8" stroke="#fff" stroke-width="3"/>
+      <text x="58.23" y="217.33" transform="rotate(345 58.23 217.33)" text-anchor="middle" dominant-baseline="central" class="sj-month">7월</text>
+      <path d="M0 245A245 245 0 0 1 -122.5 212.18L-102.5 177.54A205 205 0 0 0 0 205Z" fill="#f2b45e" stroke="#fff" stroke-width="3"/>
+      <text x="-58.23" y="217.33" transform="rotate(375 -58.23 217.33)" text-anchor="middle" dominant-baseline="central" class="sj-month">8월</text>
+      <path d="M-122.5 212.18A245 245 0 0 1 -212.18 122.5L-177.54 102.5A205 205 0 0 0 -102.5 177.54Z" fill="#f2b45e" stroke="#fff" stroke-width="3"/>
+      <text x="-159.1" y="159.1" transform="rotate(405 -159.1 159.1)" text-anchor="middle" dominant-baseline="central" class="sj-month">9월</text>
+      <path d="M-212.18 122.5A245 245 0 0 1 -245 0L-205 0A205 205 0 0 0 -177.54 102.5Z" fill="#f2b45e" stroke="#fff" stroke-width="3"/>
+      <text x="-217.33" y="58.23" transform="rotate(435 -217.33 58.23)" text-anchor="middle" dominant-baseline="central" class="sj-month">10월</text>
+      <path d="M-245 0A245 245 0 0 1 -212.18 -122.5L-177.54 -102.5A205 205 0 0 0 -205 0Z" fill="#9aa1db" stroke="#fff" stroke-width="3"/>
+      <text x="-217.33" y="-58.23" transform="rotate(285 -217.33 -58.23)" text-anchor="middle" dominant-baseline="central" class="sj-month">11월</text>
+      <path d="M-212.18 -122.5A245 245 0 0 1 -122.5 -212.18L-102.5 -177.54A205 205 0 0 0 -177.54 -102.5Z" fill="#9aa1db" stroke="#fff" stroke-width="3"/>
+      <text x="-159.1" y="-159.1" transform="rotate(315 -159.1 -159.1)" text-anchor="middle" dominant-baseline="central" class="sj-month">12월</text>
+      <path d="M-122.5 -212.18A245 245 0 0 1 0 -245L0 -205A205 205 0 0 0 -102.5 -177.54Z" fill="#9aa1db" stroke="#fff" stroke-width="3"/>
+      <text x="-58.23" y="-217.33" transform="rotate(345 -58.23 -217.33)" text-anchor="middle" dominant-baseline="central" class="sj-month">1월</text>
+      <path d="M0 -345A345 345 0 0 1 89.29 -333.24L63.41 -236.65A245 245 0 0 0 0 -245Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="38.77" y="-306.46" text-anchor="middle" class="sj-icon">🌱</text>
+      <text x="38.77" y="-268.46" text-anchor="middle" class="sj-date">2.4</text>
+      <path d="M0 -492A492 492 0 0 1 127.34 -475.24L89.29 -333.24A345 345 0 0 0 0 -345Z" fill="#ecf0a8" stroke="#fff" stroke-width="3"/>
+      <text x="55.15" y="-418.89" text-anchor="middle" dominant-baseline="central" class="sj-term">입춘<tspan class="sj-hz" dx="4">立春</tspan></text>
+      <path d="M89.29 -333.24A345 345 0 0 1 172.5 -298.78L122.5 -212.18A245 245 0 0 0 63.41 -236.65Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="113.66" y="-286.39" text-anchor="middle" class="sj-icon">💧</text>
+      <text x="113.66" y="-248.39" text-anchor="middle" class="sj-date">2.19</text>
+      <path d="M127.34 -475.24A492 492 0 0 1 246 -426.08L172.5 -298.78A345 345 0 0 0 89.29 -333.24Z" fill="#d6e4a2" stroke="#fff" stroke-width="3"/>
+      <text x="161.68" y="-390.34" text-anchor="middle" dominant-baseline="central" class="sj-term">우수<tspan class="sj-hz" dx="4">雨水</tspan></text>
+      <path d="M172.5 -298.78A345 345 0 0 1 243.95 -243.95L173.24 -173.24A245 245 0 0 0 122.5 -212.18Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="180.8" y="-247.63" text-anchor="middle" class="sj-icon">🐸</text>
+      <text x="180.8" y="-209.63" text-anchor="middle" class="sj-date">3.5</text>
+      <path d="M246 -426.08A492 492 0 0 1 347.9 -347.9L243.95 -243.95A345 345 0 0 0 172.5 -298.78Z" fill="#c0d89c" stroke="#fff" stroke-width="3"/>
+      <text x="257.2" y="-335.19" text-anchor="middle" dominant-baseline="central" class="sj-term">경칩<tspan class="sj-hz" dx="4">驚蟄</tspan></text>
+      <path d="M243.95 -243.95A345 345 0 0 1 298.78 -172.5L212.18 -122.5A245 245 0 0 0 173.24 -173.24Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="235.63" y="-192.8" text-anchor="middle" class="sj-icon">🌗</text>
+      <text x="235.63" y="-154.8" text-anchor="middle" class="sj-date">3.20</text>
+      <path d="M347.9 -347.9A492 492 0 0 1 426.08 -246L298.78 -172.5A345 345 0 0 0 243.95 -243.95Z" fill="#aacc96" stroke="#fff" stroke-width="3"/>
+      <text x="335.19" y="-257.2" text-anchor="middle" dominant-baseline="central" class="sj-term sj-key">춘분<tspan class="sj-hz" dx="4">春分</tspan></text>
+      <path d="M298.78 -172.5A345 345 0 0 1 333.24 -89.29L236.65 -63.41A245 245 0 0 0 212.18 -122.5Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="274.39" y="-125.66" text-anchor="middle" class="sj-icon">🌳</text>
+      <text x="274.39" y="-87.66" text-anchor="middle" class="sj-date">4.4</text>
+      <path d="M426.08 -246A492 492 0 0 1 475.24 -127.34L333.24 -89.29A345 345 0 0 0 298.78 -172.5Z" fill="#94c090" stroke="#fff" stroke-width="3"/>
+      <text x="390.34" y="-161.68" text-anchor="middle" dominant-baseline="central" class="sj-term">청명<tspan class="sj-hz" dx="4">淸明</tspan></text>
+      <path d="M333.24 -89.29A345 345 0 0 1 345 0L245 0A245 245 0 0 0 236.65 -63.41Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="294.46" y="-50.77" text-anchor="middle" class="sj-icon">🌧️</text>
+      <text x="294.46" y="-12.770000000000003" text-anchor="middle" class="sj-date">4.20</text>
+      <path d="M475.24 -127.34A492 492 0 0 1 492 0L345 0A345 345 0 0 0 333.24 -89.29Z" fill="#7eb48a" stroke="#fff" stroke-width="3"/>
+      <text x="418.89" y="-55.15" text-anchor="middle" dominant-baseline="central" class="sj-term">곡우<tspan class="sj-hz" dx="4">穀雨</tspan></text>
+      <path d="M345 0A345 345 0 0 1 333.24 89.29L236.65 63.41A245 245 0 0 0 245 0Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="294.46" y="26.770000000000003" text-anchor="middle" class="sj-icon">🌼</text>
+      <text x="294.46" y="64.77000000000001" text-anchor="middle" class="sj-date">5.5</text>
+      <path d="M492 0A492 492 0 0 1 475.24 127.34L333.24 89.29A345 345 0 0 0 345 0Z" fill="#e6daf2" stroke="#fff" stroke-width="3"/>
+      <text x="418.89" y="55.15" text-anchor="middle" dominant-baseline="central" class="sj-term">입하<tspan class="sj-hz" dx="4">立夏</tspan></text>
+      <path d="M333.24 89.29A345 345 0 0 1 298.78 172.5L212.18 122.5A245 245 0 0 0 236.65 63.41Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="274.39" y="101.66" text-anchor="middle" class="sj-icon">🌿</text>
+      <text x="274.39" y="139.66" text-anchor="middle" class="sj-date">5.20</text>
+      <path d="M475.24 127.34A492 492 0 0 1 426.08 246L298.78 172.5A345 345 0 0 0 333.24 89.29Z" fill="#e7c8dc" stroke="#fff" stroke-width="3"/>
+      <text x="390.34" y="161.68" text-anchor="middle" dominant-baseline="central" class="sj-term">소만<tspan class="sj-hz" dx="4">小滿</tspan></text>
+      <path d="M298.78 172.5A345 345 0 0 1 243.95 243.95L173.24 173.24A245 245 0 0 0 212.18 122.5Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="235.63" y="168.8" text-anchor="middle" class="sj-icon">🌾</text>
+      <text x="235.63" y="206.8" text-anchor="middle" class="sj-date">6.5</text>
+      <path d="M426.08 246A492 492 0 0 1 347.9 347.9L243.95 243.95A345 345 0 0 0 298.78 172.5Z" fill="#e8b6c7" stroke="#fff" stroke-width="3"/>
+      <text x="335.19" y="257.2" text-anchor="middle" dominant-baseline="central" class="sj-term">망종<tspan class="sj-hz" dx="4">芒種</tspan></text>
+      <path d="M243.95 243.95A345 345 0 0 1 172.5 298.78L122.5 212.18A245 245 0 0 0 173.24 173.24Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="180.8" y="223.63" text-anchor="middle" class="sj-icon">☀️</text>
+      <text x="180.8" y="261.63" text-anchor="middle" class="sj-date">6.21</text>
+      <path d="M347.9 347.9A492 492 0 0 1 246 426.08L172.5 298.78A345 345 0 0 0 243.95 243.95Z" fill="#eaa4b1" stroke="#fff" stroke-width="3"/>
+      <text x="257.2" y="335.19" text-anchor="middle" dominant-baseline="central" class="sj-term sj-key">하지<tspan class="sj-hz" dx="4">夏至</tspan></text>
+      <path d="M172.5 298.78A345 345 0 0 1 89.29 333.24L63.41 236.65A245 245 0 0 0 122.5 212.18Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="113.66" y="262.39" text-anchor="middle" class="sj-icon">☔</text>
+      <text x="113.66" y="300.39" text-anchor="middle" class="sj-date">7.7</text>
+      <path d="M246 426.08A492 492 0 0 1 127.34 475.24L89.29 333.24A345 345 0 0 0 172.5 298.78Z" fill="#eb929c" stroke="#fff" stroke-width="3"/>
+      <text x="161.68" y="390.34" text-anchor="middle" dominant-baseline="central" class="sj-term">소서<tspan class="sj-hz" dx="4">小暑</tspan></text>
+      <path d="M89.29 333.24A345 345 0 0 1 0 345L0 245A245 245 0 0 0 63.41 236.65Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="38.77" y="282.46" text-anchor="middle" class="sj-icon">🌡️</text>
+      <text x="38.77" y="320.46" text-anchor="middle" class="sj-date">7.22</text>
+      <path d="M127.34 475.24A492 492 0 0 1 0 492L0 345A345 345 0 0 0 89.29 333.24Z" fill="#ec8086" stroke="#fff" stroke-width="3"/>
+      <text x="55.15" y="418.89" text-anchor="middle" dominant-baseline="central" class="sj-term">대서<tspan class="sj-hz" dx="4">大暑</tspan></text>
+      <path d="M0 345A345 345 0 0 1 -89.29 333.24L-63.41 236.65A245 245 0 0 0 0 245Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="-38.77" y="282.46" text-anchor="middle" class="sj-icon">🌽</text>
+      <text x="-38.77" y="320.46" text-anchor="middle" class="sj-date">8.7</text>
+      <path d="M0 492A492 492 0 0 1 -127.34 475.24L-89.29 333.24A345 345 0 0 0 0 345Z" fill="#fbe7a0" stroke="#fff" stroke-width="3"/>
+      <text x="-55.15" y="418.89" text-anchor="middle" dominant-baseline="central" class="sj-term">입추<tspan class="sj-hz" dx="4">立秋</tspan></text>
+      <path d="M-89.29 333.24A345 345 0 0 1 -172.5 298.78L-122.5 212.18A245 245 0 0 0 -63.41 236.65Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="-113.66" y="262.39" text-anchor="middle" class="sj-icon">🍃</text>
+      <text x="-113.66" y="300.39" text-anchor="middle" class="sj-date">8.23</text>
+      <path d="M-127.34 475.24A492 492 0 0 1 -246 426.08L-172.5 298.78A345 345 0 0 0 -89.29 333.24Z" fill="#f8d78f" stroke="#fff" stroke-width="3"/>
+      <text x="-161.68" y="390.34" text-anchor="middle" dominant-baseline="central" class="sj-term">처서<tspan class="sj-hz" dx="4">處暑</tspan></text>
+      <path d="M-172.5 298.78A345 345 0 0 1 -243.95 243.95L-173.24 173.24A245 245 0 0 0 -122.5 212.18Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="-180.8" y="223.63" text-anchor="middle" class="sj-icon">💦</text>
+      <text x="-180.8" y="261.63" text-anchor="middle" class="sj-date">9.7</text>
+      <path d="M-246 426.08A492 492 0 0 1 -347.9 347.9L-243.95 243.95A345 345 0 0 0 -172.5 298.78Z" fill="#f5c77e" stroke="#fff" stroke-width="3"/>
+      <text x="-257.2" y="335.19" text-anchor="middle" dominant-baseline="central" class="sj-term">백로<tspan class="sj-hz" dx="4">白露</tspan></text>
+      <path d="M-243.95 243.95A345 345 0 0 1 -298.78 172.5L-212.18 122.5A245 245 0 0 0 -173.24 173.24Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="-235.63" y="168.8" text-anchor="middle" class="sj-icon">🌓</text>
+      <text x="-235.63" y="206.8" text-anchor="middle" class="sj-date">9.22</text>
+      <path d="M-347.9 347.9A492 492 0 0 1 -426.08 246L-298.78 172.5A345 345 0 0 0 -243.95 243.95Z" fill="#f2b66e" stroke="#fff" stroke-width="3"/>
+      <text x="-335.19" y="257.2" text-anchor="middle" dominant-baseline="central" class="sj-term sj-key">추분<tspan class="sj-hz" dx="4">秋分</tspan></text>
+      <path d="M-298.78 172.5A345 345 0 0 1 -333.24 89.29L-236.65 63.41A245 245 0 0 0 -212.18 122.5Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="-274.39" y="101.66" text-anchor="middle" class="sj-icon">🍂</text>
+      <text x="-274.39" y="139.66" text-anchor="middle" class="sj-date">10.8</text>
+      <path d="M-426.08 246A492 492 0 0 1 -475.24 127.34L-333.24 89.29A345 345 0 0 0 -298.78 172.5Z" fill="#efa65d" stroke="#fff" stroke-width="3"/>
+      <text x="-390.34" y="161.68" text-anchor="middle" dominant-baseline="central" class="sj-term">한로<tspan class="sj-hz" dx="4">寒露</tspan></text>
+      <path d="M-333.24 89.29A345 345 0 0 1 -345 0L-245 0A245 245 0 0 0 -236.65 63.41Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="-294.46" y="26.770000000000003" text-anchor="middle" class="sj-icon">🍁</text>
+      <text x="-294.46" y="64.77000000000001" text-anchor="middle" class="sj-date">10.23</text>
+      <path d="M-475.24 127.34A492 492 0 0 1 -492 0L-345 0A345 345 0 0 0 -333.24 89.29Z" fill="#ec964c" stroke="#fff" stroke-width="3"/>
+      <text x="-418.89" y="55.15" text-anchor="middle" dominant-baseline="central" class="sj-term">상강<tspan class="sj-hz" dx="4">霜降</tspan></text>
+      <path d="M-345 0A345 345 0 0 1 -333.24 -89.29L-236.65 -63.41A245 245 0 0 0 -245 0Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="-294.46" y="-50.77" text-anchor="middle" class="sj-icon">🥬</text>
+      <text x="-294.46" y="-12.770000000000003" text-anchor="middle" class="sj-date">11.7</text>
+      <path d="M-492 0A492 492 0 0 1 -475.24 -127.34L-333.24 -89.29A345 345 0 0 0 -345 0Z" fill="#d6dcf4" stroke="#fff" stroke-width="3"/>
+      <text x="-418.89" y="-55.15" text-anchor="middle" dominant-baseline="central" class="sj-term">입동<tspan class="sj-hz" dx="4">立冬</tspan></text>
+      <path d="M-333.24 -89.29A345 345 0 0 1 -298.78 -172.5L-212.18 -122.5A245 245 0 0 0 -236.65 -63.41Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="-274.39" y="-125.66" text-anchor="middle" class="sj-icon">❄️</text>
+      <text x="-274.39" y="-87.66" text-anchor="middle" class="sj-date">11.22</text>
+      <path d="M-475.24 -127.34A492 492 0 0 1 -426.08 -246L-298.78 -172.5A345 345 0 0 0 -333.24 -89.29Z" fill="#c7ceee" stroke="#fff" stroke-width="3"/>
+      <text x="-390.34" y="-161.68" text-anchor="middle" dominant-baseline="central" class="sj-term">소설<tspan class="sj-hz" dx="4">小雪</tspan></text>
+      <path d="M-298.78 -172.5A345 345 0 0 1 -243.95 -243.95L-173.24 -173.24A245 245 0 0 0 -212.18 -122.5Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="-235.63" y="-192.8" text-anchor="middle" class="sj-icon">☃️</text>
+      <text x="-235.63" y="-154.8" text-anchor="middle" class="sj-date">12.7</text>
+      <path d="M-426.08 -246A492 492 0 0 1 -347.9 -347.9L-243.95 -243.95A345 345 0 0 0 -298.78 -172.5Z" fill="#b8bfe7" stroke="#fff" stroke-width="3"/>
+      <text x="-335.19" y="-257.2" text-anchor="middle" dominant-baseline="central" class="sj-term">대설<tspan class="sj-hz" dx="4">大雪</tspan></text>
+      <path d="M-243.95 -243.95A345 345 0 0 1 -172.5 -298.78L-122.5 -212.18A245 245 0 0 0 -173.24 -173.24Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="-180.8" y="-247.63" text-anchor="middle" class="sj-icon">🌙</text>
+      <text x="-180.8" y="-209.63" text-anchor="middle" class="sj-date">12.21</text>
+      <path d="M-347.9 -347.9A492 492 0 0 1 -246 -426.08L-172.5 -298.78A345 345 0 0 0 -243.95 -243.95Z" fill="#aab1e1" stroke="#fff" stroke-width="3"/>
+      <text x="-257.2" y="-335.19" text-anchor="middle" dominant-baseline="central" class="sj-term sj-key">동지<tspan class="sj-hz" dx="4">冬至</tspan></text>
+      <path d="M-172.5 -298.78A345 345 0 0 1 -89.29 -333.24L-63.41 -236.65A245 245 0 0 0 -122.5 -212.18Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="-113.66" y="-286.39" text-anchor="middle" class="sj-icon">🧣</text>
+      <text x="-113.66" y="-248.39" text-anchor="middle" class="sj-date">1.6</text>
+      <path d="M-246 -426.08A492 492 0 0 1 -127.34 -475.24L-89.29 -333.24A345 345 0 0 0 -172.5 -298.78Z" fill="#9ba2da" stroke="#fff" stroke-width="3"/>
+      <text x="-161.68" y="-390.34" text-anchor="middle" dominant-baseline="central" class="sj-term">소한<tspan class="sj-hz" dx="4">小寒</tspan></text>
+      <path d="M-89.29 -333.24A345 345 0 0 1 0 -345L0 -245A245 245 0 0 0 -63.41 -236.65Z" fill="#fbfaf6" stroke="#fff" stroke-width="3"/>
+      <text x="-38.77" y="-306.46" text-anchor="middle" class="sj-icon">🧊</text>
+      <text x="-38.77" y="-268.46" text-anchor="middle" class="sj-date">1.21</text>
+      <path d="M-127.34 -475.24A492 492 0 0 1 0 -492L0 -345A345 345 0 0 0 -89.29 -333.24Z" fill="#8c94d4" stroke="#fff" stroke-width="3"/>
+      <text x="-55.15" y="-418.89" text-anchor="middle" dominant-baseline="central" class="sj-term">대한<tspan class="sj-hz" dx="4">大寒</tspan></text>
+      <circle r="56" fill="url(#sj-sun)" stroke="#fff" stroke-width="6"/>
+      <text y="-2" text-anchor="middle" class="sj-center">24절기</text>
+      <text y="24" text-anchor="middle" class="sj-center-hz">二十四節氣</text>
+      </svg>
+    </div>
+    <p class="sj-note">날짜는 양력 기준 ‘무렵’입니다. 절기 날짜는 해마다 하루 정도 앞뒤로 달라질 수 있습니다.<br/><span style="font-size: 14px; color: #8a846c;">날짜 출처: 문화체육관광부 어린이 누리집 ‘24절기란 무엇인가요?’ (2026년 12월 22일 확인)</span></p>
+    <div class="sj-list">
+      <div class="sj-col" style="--c: #2f6b3a; --bg: #f1f5d8;">
+        <h3>봄 <i>春</i></h3>
+        <ul>
+        <li><span class="n">🌱 <b>입춘</b> <i>立春</i></span><span class="d">2월 4일 무렵</span><span class="m">봄의 시작</span></li>
+        <li><span class="n">💧 <b>우수</b> <i>雨水</i></span><span class="d">2월 19일 무렵</span><span class="m">눈이 녹아 비가 내림</span></li>
+        <li><span class="n">🐸 <b>경칩</b> <i>驚蟄</i></span><span class="d">3월 5일 무렵</span><span class="m">겨울잠에서 깨어남</span></li>
+        <li class="key"><span class="n">🌗 <b>춘분</b> <i>春分</i></span><span class="d">3월 20일 무렵</span><span class="m">낮과 밤의 길이가 같음</span></li>
+        <li><span class="n">🌳 <b>청명</b> <i>淸明</i></span><span class="d">4월 4일 무렵</span><span class="m">하늘이 차츰 맑아짐</span></li>
+        <li><span class="n">🌧️ <b>곡우</b> <i>穀雨</i></span><span class="d">4월 20일 무렵</span><span class="m">봄비가 곡식을 살찌움</span></li>
+        </ul>
+      </div>
+      <div class="sj-col" style="--c: #a33a4a; --bg: #f6ecf4;">
+        <h3>여름 <i>夏</i></h3>
+        <ul>
+        <li><span class="n">🌼 <b>입하</b> <i>立夏</i></span><span class="d">5월 5일 무렵</span><span class="m">여름의 시작</span></li>
+        <li><span class="n">🌿 <b>소만</b> <i>小滿</i></span><span class="d">5월 20일 무렵</span><span class="m">만물이 자라 가득 참</span></li>
+        <li><span class="n">🌾 <b>망종</b> <i>芒種</i></span><span class="d">6월 5일 무렵</span><span class="m">씨 뿌리기 좋은 때</span></li>
+        <li class="key"><span class="n">☀️ <b>하지</b> <i>夏至</i></span><span class="d">6월 21일 무렵</span><span class="m">낮이 가장 긴 날</span></li>
+        <li><span class="n">☔ <b>소서</b> <i>小暑</i></span><span class="d">7월 7일 무렵</span><span class="m">작은 더위, 장마철</span></li>
+        <li><span class="n">🌡️ <b>대서</b> <i>大暑</i></span><span class="d">7월 22일 무렵</span><span class="m">더위가 가장 심함</span></li>
+        </ul>
+      </div>
+      <div class="sj-col" style="--c: #a65a12; --bg: #fdf3d4;">
+        <h3>가을 <i>秋</i></h3>
+        <ul>
+        <li><span class="n">🌽 <b>입추</b> <i>立秋</i></span><span class="d">8월 7일 무렵</span><span class="m">가을의 시작</span></li>
+        <li><span class="n">🍃 <b>처서</b> <i>處暑</i></span><span class="d">8월 23일 무렵</span><span class="m">더위가 그치고 선선해짐</span></li>
+        <li><span class="n">💦 <b>백로</b> <i>白露</i></span><span class="d">9월 7일 무렵</span><span class="m">풀잎에 이슬이 맺힘</span></li>
+        <li class="key"><span class="n">🌓 <b>추분</b> <i>秋分</i></span><span class="d">9월 22일 무렵</span><span class="m">낮과 밤의 길이가 같음</span></li>
+        <li><span class="n">🍂 <b>한로</b> <i>寒露</i></span><span class="d">10월 8일 무렵</span><span class="m">이슬이 차가워짐</span></li>
+        <li><span class="n">🍁 <b>상강</b> <i>霜降</i></span><span class="d">10월 23일 무렵</span><span class="m">서리가 내림</span></li>
+        </ul>
+      </div>
+      <div class="sj-col" style="--c: #3d4592; --bg: #e7eaf7;">
+        <h3>겨울 <i>冬</i></h3>
+        <ul>
+        <li><span class="n">🥬 <b>입동</b> <i>立冬</i></span><span class="d">11월 7일 무렵</span><span class="m">겨울의 시작, 김장</span></li>
+        <li><span class="n">❄️ <b>소설</b> <i>小雪</i></span><span class="d">11월 22일 무렵</span><span class="m">첫눈이 내림</span></li>
+        <li><span class="n">☃️ <b>대설</b> <i>大雪</i></span><span class="d">12월 7일 무렵</span><span class="m">눈이 많이 내림</span></li>
+        <li class="key"><span class="n">🌙 <b>동지</b> <i>冬至</i></span><span class="d">12월 21일 무렵</span><span class="m">밤이 가장 긴 날</span></li>
+        <li><span class="n">🧣 <b>소한</b> <i>小寒</i></span><span class="d">1월 6일 무렵</span><span class="m">작은 추위</span></li>
+        <li><span class="n">🧊 <b>대한</b> <i>大寒</i></span><span class="d">1월 21일 무렵</span><span class="m">큰 추위</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 24절기 원형표 끝 -->
+
 
 <!-- WHAT IS -->
 <section style="padding: 88px 48px 72px;">
