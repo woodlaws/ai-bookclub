@@ -185,6 +185,7 @@ a:hover { color: #2563eb; }
 
   <!-- Left text -->
   <div style="position: relative; z-index: 1;">
+    <a href="/2027" class="animate-1" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(242,194,48,0.16); border: 1px solid rgba(242,194,48,0.55); color: #f2c230; border-radius: 999px; padding: 7px 16px; font-size: 16px; font-weight: 800; margin-bottom: 18px;">● 2027 시즌 1 신규 멤버 10명 모집 · 1월 5일 마감 →</a>
     <p class="animate-1" style="font-size: 30px; font-weight: 600; color: rgba(147,197,253,1); margin-bottom: 6px;">임헌수의</p>
     <h1 class="animate-2" style="font-size: clamp(50px, 6vw, 80px); font-weight: 900; line-height: 1.05; color: #fff; letter-spacing: -0.03em; margin-bottom: 20px;">AI 독서클럽</h1>
     <p class="animate-3" style="font-size: 24px; color: rgba(255,255,255,0.7); line-height: 1.65; margin-bottom: 28px;">책을 읽고, AI로 정리하고, 삶과 비즈니스에 적용한다.</p>
@@ -209,8 +210,8 @@ a:hover { color: #2563eb; }
       </div>
     </div>
     <div class="animate-5 hero-cta" style="display: flex; gap: 14px; flex-wrap: wrap;">
-      <a href="/2027" style="display: flex; align-items: center; gap: 8px; border: 2px solid rgba(255,255,255,0.4); color: #fff; border-radius: 8px; padding: 14px 24px; font-size: 20px; font-weight: 700; background: transparent;" style-hover="border-color:rgba(255,255,255,0.8)">
-        지금 가입하기 →
+      <a href="/2027" style="display: flex; align-items: center; gap: 8px; border: 2px solid #e8833a; color: #fff; border-radius: 8px; padding: 14px 24px; font-size: 20px; font-weight: 700; background: #e8833a;" style-hover="background:#f0954f">
+        2027 시즌 1 신청하기 →
       </a>
       <a href="https://youtu.be/sr07u3d-N3k" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 8px; background: #1a2060; color: #fff; border-radius: 8px; padding: 14px 24px; font-size: 20px; font-weight: 700;" style-hover="background:#2563eb">
         클럽 소개 영상 보기
@@ -291,6 +292,65 @@ a:hover { color: #2563eb; }
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 2027 RECRUIT (랜딩 /2027 요약) -->
+<style>
+.r27 { background: linear-gradient(180deg, #fff7ef 0%, #ffffff 100%); padding: 72px 48px; border-bottom: 1px solid #f3e3d3; word-break: keep-all; }
+.r27-in { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.r27-badge { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1.5px solid #f0b48a; color: #c2611f; border-radius: 999px; padding: 7px 16px; font-size: 16px; font-weight: 800; margin-bottom: 18px; }
+.r27-badge i { width: 8px; height: 8px; border-radius: 50%; background: #e8833a; animation: r27p 1.4s infinite; }
+@keyframes r27p { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+.r27 h2 { font-size: clamp(30px, 3.4vw, 46px); font-weight: 900; color: #1a2060; line-height: 1.28; margin-bottom: 14px; }
+.r27 h2 em { font-style: normal; color: #e8833a; }
+.r27-lead { font-size: 19px; color: #4a5490; line-height: 1.7; margin-bottom: 22px; }
+.r27-facts { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border: 1px solid #ecdccb; border-radius: 16px; overflow: hidden; margin-bottom: 24px; }
+.r27-facts div { padding: 14px 8px; text-align: center; border-right: 1px solid #f1e5d8; }
+.r27-facts div:last-child { border-right: 0; }
+.r27-facts b { display: block; font-size: 24px; font-weight: 900; color: #1a2060; line-height: 1.2; }
+.r27-facts b small { font-size: 15px; color: #e8833a; }
+.r27-facts span { font-size: 14px; color: #6a73a8; }
+.r27-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.r27-btn { display: inline-flex; align-items: center; background: #e8833a; color: #fff !important; border-radius: 12px; padding: 15px 28px; font-size: 19px; font-weight: 900; box-shadow: 0 8px 22px rgba(232,131,58,0.35); }
+.r27-btn2 { display: inline-flex; align-items: center; background: #1a2060; color: #fff !important; border-radius: 12px; padding: 15px 26px; font-size: 18px; font-weight: 800; }
+.r27-books { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-items: end; }
+.r27-cover { display: block; text-align: center; transform: translateY(calc(var(--i) * -4px)) rotate(calc((var(--i) - 2.5) * 2deg)); transition: transform .2s; }
+.r27-cover:hover { transform: translateY(-10px); }
+.r27-cover img { width: 100%; aspect-ratio: 600 / 870; object-fit: cover; border-radius: 4px; box-shadow: 0 10px 22px rgba(26,32,96,0.25); display: block; }
+.r27-cover span { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 800; color: #1a2060; background: #fff; border: 1px solid #e6dccf; border-radius: 999px; padding: 2px 10px; }
+.r27-cap { grid-column: 1 / -1; text-align: center; font-size: 15px; color: #6a73a8; margin-top: 6px; }
+@media (max-width: 1120px) and (min-width: 769px) { .r27-in { grid-template-columns: 1fr !important; } }
+@media (max-width: 768px) {
+  .r27 { padding: 48px 20px !important; }
+  .r27-in { grid-template-columns: 1fr !important; gap: 28px; }
+  .r27-facts { grid-template-columns: repeat(2, 1fr) !important; }
+  .r27-facts div:nth-child(2) { border-right: 0; }
+  .r27-facts div:nth-child(-n+2) { border-bottom: 1px solid #f1e5d8; }
+  .r27-books { grid-template-columns: repeat(3, 1fr) !important; gap: 14px 12px; }
+  .r27-cover { transform: none !important; }
+  .r27-btns > a { flex: 1 1 100%; justify-content: center; }
+  .r27-lead { font-size: 17px; }
+}
+</style>
+<section class="r27" id="recruit-2027">
+  <div class="r27-in">
+    <div>
+      <div class="r27-badge"><i></i>2027 시즌 1 · 신규 멤버 모집 중</div>
+      <h2>1년을 네 번 사는 독서클럽<br/>2027년, <em>딱 10명</em>만 새로 모십니다</h2>
+      <p class="r27-lead">2027년부터 3개월 시즌제로 바뀝니다. 시즌마다 6권을 함께 읽고, 첫 모임에 OKR을 세우고, 시즌 끝에는 1박 2일 독서 여행을 떠납니다.</p>
+      <div class="r27-facts">
+        <div><b>10<small>명</small></b><span>신규 모집</span></div>
+        <div><b>1.5<small>(화)</small></b><span>모집 마감</span></div>
+        <div><b>1.11<small>(월)</small></b><span>첫 모임</span></div>
+        <div><b>15<small>만원</small></b><span>3개월 · VAT 별도</span></div>
+      </div>
+      <div class="r27-btns">
+        <a class="r27-btn" href="/2027">2027 모집 안내 보기 →</a>
+        <a class="r27-btn2" href="/join#application">바로 신청하기</a>
+      </div>
+    </div>
+    <div class="r27-books"><a class="r27-cover" href="/2027" style="--i:0"><img src="./uploads/2027/books/future-self.jpg" alt="퓨처 셀프 표지" loading="lazy" /><span>1월</span></a><a class="r27-cover" href="/2027" style="--i:1"><img src="./uploads/2027/books/nano-venture.jpg" alt="나노벤처 표지" loading="lazy" /><span>1월</span></a><a class="r27-cover" href="/2027" style="--i:2"><img src="./uploads/2027/books/grit.jpg" alt="그릿 표지" loading="lazy" /><span>2월</span></a><a class="r27-cover" href="/2027" style="--i:3"><img src="./uploads/2027/books/dotcom-secrets.jpg" alt="마케팅 설계자 표지" loading="lazy" /><span>2월</span></a><a class="r27-cover" href="/2027" style="--i:4"><img src="./uploads/2027/books/tools-of-titans.jpg" alt="타이탄의 도구들 표지" loading="lazy" /><span>3월</span></a><a class="r27-cover" href="/2027" style="--i:5"><img src="./uploads/2027/books/personal-mba.jpg" alt="퍼스널 MBA 표지" loading="lazy" /><span>3월</span></a><p class="r27-cap">시즌 1(1~3월) 선정도서 6권 · 3월에는 구례 봄 워크숍</p></div>
   </div>
 </section>
 
@@ -564,8 +624,8 @@ a:hover { color: #2563eb; }
   <div style="position: absolute; bottom: -60px; left: -40px; width: 400px; height: 400px; border: 2px solid rgba(255,255,255,0.04); border-radius: 50%; pointer-events: none;"></div>
   <div style="position: relative; z-index: 1; max-width: 680px; margin: 0 auto;">
     <p style="font-size: 17px; font-weight: 700; letter-spacing: 0.14em; color: rgba(147,197,253,1); margin-bottom: 20px; text-transform: uppercase;">Join Now</p>
-    <h2 style="font-size: clamp(36px, 4vw, 56px); font-weight: 900; color: #fff; line-height: 1.2; margin-bottom: 20px;">AI 독서클럽과 함께<br/>성장을 시작하세요</h2>
-    <p style="font-size: 24px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 44px;">매달 검증된 도서, AI 활용 독서법, 실전 커뮤니티까지.<br/>임헌수와 함께하는 독서가 당신의 삶을 바꿉니다.</p>
+    <h2 style="font-size: clamp(36px, 4vw, 56px); font-weight: 900; color: #fff; line-height: 1.2; margin-bottom: 20px;">2027 시즌 1,<br/>신규 멤버 10명과 시작합니다</h2>
+    <p style="font-size: 24px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 44px;">3개월 15만원(VAT 별도) · 시즌마다 6권 · 3월 구례 1박 2일 워크숍.<br/>1월 5일(화) 마감, 1월 11일(월) 첫 모임입니다.</p>
     <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
       <a href="/2027" style="display: inline-flex; align-items: center; gap: 8px; background: #2563eb; color: #fff; border-radius: 10px; padding: 18px 36px; font-size: 19px; font-weight: 700; box-shadow: 0 8px 32px rgba(37,99,235,0.4);" style-hover="background:#3b72f0">
         지금 가입하기 →
