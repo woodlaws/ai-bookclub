@@ -83,6 +83,24 @@ a:hover { color: #2563eb; }
 .form-status { margin-top: 14px; min-height: 26px; text-align: center; font-size: 16px; font-weight: 700; color: #4a5490; }
 .form-status.success { color: #047857; }
 .form-status.error { color: #b91c1c; }
+.optional { font-weight: 500; color: #6b7ab0; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #1a2060; color: #fff; font-size: 14px; font-weight: 900; margin-right: 8px; vertical-align: 1px; }
+.form-step { flex-direction: row; align-items: center; gap: 10px; font-size: 20px; font-weight: 900; color: #1a2060; border-bottom: 2px solid #e0e7ff; padding-bottom: 10px; margin-top: 10px; }
+.form-step span { background: #2563eb; color: #fff; border-radius: 999px; padding: 4px 12px; font-size: 13px; letter-spacing: 0.08em; }
+.form-field textarea { width: 100%; border: 1.5px solid #c8d4f0; border-radius: 10px; padding: 14px 15px; font: inherit; font-size: 17px; line-height: 1.6; color: #1a2060; background: #fff; resize: vertical; min-height: 140px; }
+.form-field textarea:focus { outline: 3px solid rgba(37,99,235,.18); border-color: #2563eb; }
+.field-help { font-size: 15px; color: #6b7ab0; line-height: 1.55; margin-top: -2px; }
+.field-meta { display: flex; justify-content: space-between; gap: 10px; }
+.char-count { font-size: 14px; color: #6b7ab0; white-space: nowrap; }
+.char-count.ok { color: #047857; font-weight: 700; }
+.choice-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice { position: relative; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choice span { display: inline-block; border: 1.5px solid #c8d4f0; border-radius: 999px; padding: 11px 18px; font-size: 16px; font-weight: 700; color: #2a3580; background: #fff; transition: all .15s; }
+.choice input:checked + span { background: #1a2060; border-color: #1a2060; color: #fff; }
+.choice input:focus-visible + span { outline: 3px solid rgba(37,99,235,.3); }
+.rules-box { background: #fffaf3; border: 1.5px solid #f8d5c0; border-radius: 14px; padding: 20px; font-size: 15px; line-height: 1.7; color: #4a5490; }
+.rules-box ol { padding-left: 22px; margin: 6px 0 12px; display: grid; gap: 6px; font-size: 16px; color: #1a2060; }
 .honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
 @media (max-width: 1120px) and (min-width: 769px) {
   .nav-desktop { gap: 13px !important; font-size: 16px !important; margin-left: 14px !important; }
@@ -106,6 +124,8 @@ a:hover { color: #2563eb; }
   .faq-item summary { font-size: 17px !important; }
   .application-card { padding: 24px 18px; border-radius: 18px; }
   .form-grid { grid-template-columns: 1fr; gap: 16px; }
+.choice span { padding: 10px 14px; font-size: 15px; }
+.form-field:empty { display: none; }
   .form-field.full { grid-column: auto; }
   footer > div { flex-direction: column !important; align-items: flex-start !important; gap: 20px !important; }
   /* 공통: 그리드 셀 overflow 방지 */
@@ -391,16 +411,16 @@ a:hover { color: #2563eb; }
     <div style="text-align: center; margin-bottom: 52px;">
       <p style="font-size: 17px; font-weight: 700; letter-spacing: 0.12em; color: #2563eb; margin-bottom: 12px; text-transform: uppercase;">Membership Fee</p>
       <h2 style="font-size: clamp(30px, 4vw, 50px); font-weight: 900; color: #1a2060; line-height: 1.25; margin-bottom: 14px;">참여 비용 안내</h2>
-      <p style="font-size: 21px; color: #5a6490; line-height: 1.75;">부담 없이 시작하되, 꾸준히 참여할 수 있도록 월 단위로 운영합니다.</p>
+      <p style="font-size: 21px; color: #5a6490; line-height: 1.75;">2027년부터 3개월 시즌 단위로 운영합니다. 시즌마다 6권을 읽고 1박 2일 독서 여행을 떠납니다.</p>
     </div>
     <div class="cost-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
       <!-- Price card -->
       <div style="background: #1a2060; border-radius: 24px; padding: 40px; text-align: center; display: flex; flex-direction: column; gap: 12px; justify-content: center;">
-        <p style="font-size: 18px; font-weight: 700; color: rgba(147,197,253,1); letter-spacing: 0.08em; text-transform: uppercase;">월정액</p>
-        <div style="font-size: clamp(62px, 9vw, 84px); font-weight: 900; color: #fff; line-height: 1;">5만원</div>
-        <p style="font-size: 20px; color: rgba(255,255,255,0.6);">/ 월 · VAT 별도</p>
+        <p style="font-size: 18px; font-weight: 700; color: rgba(147,197,253,1); letter-spacing: 0.08em; text-transform: uppercase;">2027 시즌 1 · 1~3월</p>
+        <div style="font-size: clamp(62px, 9vw, 84px); font-weight: 900; color: #fff; line-height: 1;">15만원</div>
+        <p style="font-size: 20px; color: rgba(255,255,255,0.6);">/ 3개월 일시납 · VAT 별도<br/><span style="font-size:17px;">부가세 포함 165,000원 · 한 달 5만원꼴</span></p>
         <div style="background: rgba(255,255,255,0.08); border-radius: 12px; padding: 14px 20px; margin-top: 8px;">
-          <p style="font-size: 18px; color: rgba(255,255,255,0.7); line-height: 1.6;">월 2권 도서 자료 · AI 프롬프트<br/>줌미팅 참여 · 노션 템플릿</p>
+          <p style="font-size: 18px; color: rgba(255,255,255,0.7); line-height: 1.6;">시즌 선정도서 6권 · AI 프롬프트<br/>줌미팅 6회 · 시즌 OKR 발표<br/>워크숍 경비는 별도 (10만원 내외)</p>
         </div>
       </div>
       <!-- Account + refund -->
@@ -417,7 +437,7 @@ a:hover { color: #2563eb; }
         </div>
         <div style="background: #fff5f0; border-radius: 20px; padding: 24px; border: 1.5px solid #f8d5c0;">
           <p style="font-size: 18px; font-weight: 700; color: #CC785C; margin-bottom: 10px;">환불 안내</p>
-          <p style="font-size: 18px; color: #4a5490; line-height: 1.7;">첫 줌미팅에 참여해보신 뒤 방향이 맞지 않는다고 판단되시면 탈퇴 의사를 말씀해 주세요. 1회 참여분 25,000원을 제외한 차액 <strong style="color:#1a2060;">25,000원</strong>을 환불해드립니다.</p>
+          <p style="font-size: 18px; color: #4a5490; line-height: 1.7;">첫 모임 전 취소 시 <strong style="color:#1a2060;">전액 환불</strong>. 첫 모임 후 두 번째 모임 전까지 말씀하시면 1회분 25,000원을 뺀 <strong style="color:#1a2060;">125,000원</strong>을 환불해 드립니다. 그 이후에는 시즌 중 환불이 없습니다.</p>
         </div>
       </div>
     </div>
@@ -432,40 +452,110 @@ a:hover { color: #2563eb; }
   <div class="page-padding" style="max-width: 1000px; margin: 0 auto;">
     <div style="text-align: center; margin-bottom: 52px;">
       <p style="font-size: 17px; font-weight: 700; letter-spacing: 0.12em; color: #2563eb; margin-bottom: 12px; text-transform: uppercase;">How to Apply</p>
-      <h2 style="font-size: clamp(30px, 4vw, 50px); font-weight: 900; color: #1a2060; line-height: 1.25; margin-bottom: 14px;">독서클럽 신청서</h2>
-      <p style="font-size: 21px; color: #5a6490; line-height: 1.75;">홈페이지에서 바로 신청해 주세요. 운영진 검토 후 참여 안내를 드립니다.</p>
+      <h2 style="font-size: clamp(30px, 4vw, 50px); font-weight: 900; color: #1a2060; line-height: 1.25; margin-bottom: 14px;">2027 시즌 1 신청서</h2>
+      <p style="font-size: 21px; color: #5a6490; line-height: 1.75;">질문 12개, 5분 정도 걸려요. 신규 멤버는 딱 10명만 모시기 때문에<br/>운영진이 신청서를 꼼꼼히 읽고 1월 5일(화) 마감 후 개별로 연락드립니다.</p>
     </div>
     <div class="application-card">
       <form id="join-form" novalidate>
         <div class="form-grid">
+          <div class="form-field full form-step"><span>STEP 1</span>기본 정보</div>
           <div class="form-field">
-            <label for="join-name">이름 <span class="required">*</span></label>
+            <label for="join-name"><b class="qn">1</b>이름 <span class="required">*</span></label>
             <input id="join-name" name="name" type="text" autocomplete="name" maxlength="40" required />
             <span class="field-error" id="name-error"></span>
           </div>
           <div class="form-field">
-            <label for="join-phone">휴대전화 <span class="required">*</span></label>
+            <label for="join-phone"><b class="qn">2</b>휴대전화 <span class="required">*</span></label>
             <input id="join-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-1234-5678" required />
             <span class="field-error" id="phone-error"></span>
           </div>
           <div class="form-field">
-            <label for="join-email">이메일 <span style="font-weight:500;color:#6b7ab0;">(선택)</span></label>
-            <input id="join-email" name="email" type="email" autocomplete="email" maxlength="120" />
-            <span class="field-error" id="email-error"></span>
+            <label for="join-age"><b class="qn">3</b>연령대 <span class="required">*</span></label>
+            <select id="join-age" name="ageGroup" required><option value="">연령대를 선택해 주세요</option><option>20대</option><option>30대</option><option>40대</option><option>50대</option><option>60대 이상</option></select>
+            <span class="field-error" id="ageGroup-error"></span>
           </div>
           <div class="form-field">
-            <label for="join-interest">관심 분야 <span style="font-weight:500;color:#6b7ab0;">(선택)</span></label>
-            <select id="join-interest" name="interest">
-              <option value="">선택하지 않음</option><option>AI 활용</option><option>독서 습관</option><option>글쓰기</option><option>비즈니스 활용</option><option>기타</option>
-            </select>
-            <span class="field-error"></span>
+            <label for="join-region"><b class="qn">4</b>사는 지역 <span class="required">*</span></label>
+            <select id="join-region" name="region" required><option value="">지역을 선택해 주세요</option><option>서울</option><option>경기</option><option>인천</option><option>강원</option><option>대전</option><option>세종</option><option>충북</option><option>충남</option><option>광주</option><option>전북</option><option>전남</option><option>대구</option><option>경북</option><option>부산</option><option>울산</option><option>경남</option><option>제주</option><option>해외</option></select>
+            <span class="field-error" id="region-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="join-email">이메일 <span class="optional">(선택)</span></label>
+            <input id="join-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="자료 공유용 (구글 계정이면 좋아요)" />
+            <span class="field-error" id="email-error"></span>
+          </div>
+          <div class="form-field"></div>
+
+          <div class="form-field full form-step"><span>STEP 2</span>하시는 일과 독서 습관</div>
+          <div class="form-field">
+            <label for="join-job"><b class="qn">5</b>하시는 일 <span class="required">*</span></label>
+            <select id="join-job" name="jobType" required><option value="">하시는 일을 선택해 주세요</option><option>사업자(대표)</option><option>직장인</option><option>프리랜서</option><option>강사·코치·컨설턴트</option><option>창업 준비 중</option><option>주부</option><option>기타</option></select>
+            <span class="field-error" id="jobType-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="join-job-detail"><b class="qn">6</b>하시는 일을 구체적으로 <span class="required">*</span></label>
+            <input id="join-job-detail" name="jobDetail" type="text" maxlength="80" placeholder="예) 구미에서 꽃집 운영, 인스타 마케팅 중" required />
+            <span class="field-error" id="jobDetail-error"></span>
+          </div>
+          <div class="form-field full">
+            <label><b class="qn">7</b>AI 활용 정도 <span class="required">*</span></label>
+            <div class="choice-row" role="radiogroup"><label class="choice"><input type="radio" name="aiLevel" value="처음이에요" /><span>처음이에요</span></label><label class="choice"><input type="radio" name="aiLevel" value="ChatGPT를 가끔 써요" /><span>ChatGPT를 가끔 써요</span></label><label class="choice"><input type="radio" name="aiLevel" value="업무에 자주 활용해요" /><span>업무에 자주 활용해요</span></label><label class="choice"><input type="radio" name="aiLevel" value="여러 AI 도구를 능숙하게 써요" /><span>여러 AI 도구를 능숙하게 써요</span></label></div>
+            <span class="field-error" id="aiLevel-error"></span>
+          </div>
+          <div class="form-field full">
+            <label><b class="qn">8</b>최근 1년 동안 끝까지 읽은 책 <span class="required">*</span></label>
+            <div class="choice-row" role="radiogroup"><label class="choice"><input type="radio" name="readingLevel" value="0~2권" /><span>0~2권</span></label><label class="choice"><input type="radio" name="readingLevel" value="3~5권" /><span>3~5권</span></label><label class="choice"><input type="radio" name="readingLevel" value="6~11권" /><span>6~11권</span></label><label class="choice"><input type="radio" name="readingLevel" value="12권 이상" /><span>12권 이상</span></label></div>
+            <span class="field-error" id="readingLevel-error"></span>
+          </div>
+
+          <div class="form-field full form-step"><span>STEP 3</span>지원 동기와 목표</div>
+          <div class="form-field full">
+            <label for="join-motivation"><b class="qn">9</b>지원 동기와 시즌 1(1~3월) 동안 이루고 싶은 목표 <span class="required">*</span></label>
+            <p class="field-help">왜 지금 독서클럽에 들어오고 싶은지, 석 달 뒤 어떤 변화를 만들고 싶은지 적어 주세요. (30자 이상)</p>
+            <textarea id="join-motivation" name="motivation" rows="5" maxlength="1500" placeholder="예) 혼자서는 책을 끝까지 못 읽어서 지원합니다. 시즌 1 동안 6권을 다 읽고, 마케팅 설계자를 적용해 우리 가게 예약 퍼널을 만들고 싶어요." required></textarea>
+            <div class="field-meta"><span class="field-error" id="motivation-error"></span><span id="motivation-count" class="char-count">0자</span></div>
+          </div>
+          <div class="form-field full">
+            <label for="join-sns"><b class="qn">10</b>블로그·인스타그램 주소 <span class="optional">(선택)</span></label>
+            <p class="field-help">매주 독서 후기를 올릴 곳이에요. 아직 없으면 비워 두셔도 됩니다.</p>
+            <input id="join-sns" name="snsUrl" type="text" maxlength="200" placeholder="https://blog.naver.com/아이디" />
+          </div>
+          <div class="form-field full">
+            <label><b class="qn">11</b>3월 15~16일 구례 봄 워크숍(1박 2일, 경비 10만원 내외 별도) 참여 의향 <span class="required">*</span></label>
+            <div class="choice-row" role="radiogroup"><label class="choice"><input type="radio" name="workshop" value="참여할게요" /><span>참여할게요</span></label><label class="choice"><input type="radio" name="workshop" value="아직 모르겠어요" /><span>아직 모르겠어요</span></label><label class="choice"><input type="radio" name="workshop" value="어려워요" /><span>어려워요</span></label></div>
+            <span class="field-error" id="workshop-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="join-referral"><b class="qn">12</b>독서클럽을 알게 된 경로 <span class="required">*</span></label>
+            <select id="join-referral" name="referral" required><option value="">선택해 주세요</option><option>지인 추천</option><option>인스타그램</option><option>블로그</option><option>네이버 카페</option><option>유튜브</option><option>거상스쿨·강의 수강생</option><option>기타</option></select>
+            <span class="field-error" id="referral-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="join-referrer">추천해 주신 분 <span class="optional">(선택)</span></label>
+            <input id="join-referrer" name="referrer" type="text" maxlength="40" placeholder="추천인 이름" />
+          </div>
+
+          <div class="form-field full form-step"><span>STEP 4</span>약속과 동의</div>
+          <div class="form-field full rules-box">
+            <p class="consent-title">AI독서클럽 2027 약속 3가지</p>
+            <ol>
+              <li><strong>줌 정기모임은 꼭 함께합니다.</strong> 2회 이상 불참하면 함께할 수 없고, 이 경우 환불되지 않습니다.</li>
+              <li><strong>매일 읽은 부분을 캡처해 올리고, 한 줄이라도 글로 적습니다.</strong></li>
+              <li><strong>주 1회 블로그에 독서 후기를 씁니다.</strong> AI 없이, 내 손으로 직접.</li>
+            </ol>
+            <label class="check-row"><input id="join-rules" name="rulesConsent" type="checkbox" required /> <span><strong>[필수]</strong> 위 약속 3가지를 지키겠습니다.</span></label>
+            <span class="field-error" id="rules-error"></span>
+            <p class="consent-title" style="margin-top:14px;">참여 비용과 환불</p>
+            <p>시즌 1(1~3월) 150,000원 일시납 (부가세 별도, 부가세 포함 165,000원). 첫 모임 전 취소 시 전액 환불, 첫 모임 후 두 번째 모임 전까지 125,000원 환불, 그 이후 시즌 중 환불은 없습니다. 워크숍 경비는 별도입니다.</p>
+            <label class="check-row"><input id="join-refund" name="refundConsent" type="checkbox" required /> <span><strong>[필수]</strong> 참여 비용과 환불 규정을 확인했습니다.</span></label>
+            <span class="field-error" id="refund-error"></span>
           </div>
           <div class="form-field full privacy-notice" id="privacy-notice">
             <p class="consent-title">개인정보 수집·이용 안내</p>
             <p><strong>수집 목적:</strong> 독서클럽 신청 접수, 참여 검토 및 결과 안내</p>
-            <p><strong>수집 항목:</strong> 이름, 휴대전화(필수), 이메일·관심 분야(입력 시)</p>
-            <p><strong>운영자:</strong> <span id="privacy-operator">설정 필요</span></p>
-            <p><strong>보유 기간:</strong> <span id="privacy-retention">설정 필요</span></p>
+            <p><strong>수집 항목:</strong> 이름, 휴대전화, 연령대, 지역, 하시는 일, AI 활용 정도, 독서량, 지원 동기, 워크숍 참여 의향, 알게 된 경로(필수) / 이메일, 블로그·SNS 주소, 추천인(입력 시)</p>
+            <p><strong>운영자:</strong> <span id="privacy-operator">임헌수의 AI독서클럽 (클럽장 임헌수)</span></p>
+            <p><strong>보유 기간:</strong> <span id="privacy-retention">모집 종료 후 1년 (요청 시 바로 파기)</span></p>
             <p><strong>선택 동의 안내:</strong> 소식 수신에 동의하면 입력한 연락처를 독서클럽 및 강의 소식 안내에 이용합니다. 선택 동의를 하지 않아도 신청할 수 있습니다.</p>
           </div>
           <div class="form-field full">
@@ -475,7 +565,7 @@ a:hover { color: #2563eb; }
           </div>
           <div class="honeypot" aria-hidden="true"><label for="join-website">웹사이트</label><input id="join-website" name="website" tabindex="-1" autocomplete="off" /></div>
           <div class="form-field full">
-            <button id="join-submit" class="submit-button" type="submit" disabled>독서클럽 신청하기</button>
+            <button id="join-submit" class="submit-button" type="submit" disabled>2027 시즌 1 신청하기</button>
             <p id="join-status" class="form-status" role="status" aria-live="polite">온라인 신청 접수 준비 중입니다.</p>
           </div>
         </div>
@@ -514,7 +604,7 @@ a:hover { color: #2563eb; }
       </details>
       <details class="faq-item" style="border-bottom: none;">
         <summary>중간에 그만둘 수 있나요? <span style="font-size: 24px; color: #2563eb; flex-shrink:0;">+</span></summary>
-        <p class="faq-answer">가능합니다. 1회 줌미팅 참여 후 방향이 맞지 않는 경우 탈퇴 의사를 말씀해 주시면 안내된 기준에 따라 차액 25,000원을 환불해드립니다.</p>
+        <p class="faq-answer">첫 모임 후 두 번째 모임 전까지 말씀해 주시면 1회분 25,000원을 뺀 125,000원을 환불해 드립니다. 두 번째 모임부터는 시즌 중 환불이 없고, 줌 정기모임 2회 이상 불참으로 함께할 수 없게 된 경우에도 환불되지 않습니다.</p>
       </details>
     </div>
   </div>

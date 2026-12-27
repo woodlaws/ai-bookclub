@@ -18,7 +18,19 @@ const validPayload = (overrides = {}) => ({
   name: '홍길동',
   phone: '010-1234-5678',
   email: 'reader@example.com',
-  interest: 'AI 활용',
+  ageGroup: '50대',
+  region: '서울',
+  jobType: '사업자(대표)',
+  jobDetail: '강남에서 카페 운영',
+  aiLevel: 'ChatGPT를 가끔 써요',
+  readingLevel: '3~5권',
+  motivation: '혼자서는 책을 끝까지 못 읽어서 지원합니다. 시즌 1 동안 6권을 다 읽고 싶어요.',
+  snsUrl: '',
+  workshop: '참여할게요',
+  referral: '지인 추천',
+  referrer: '',
+  rulesConsent: true,
+  refundConsent: true,
   privacyConsent: true,
   newsConsent: false,
   website: '',
@@ -59,7 +71,12 @@ test('휴대전화 앞자리 0을 보존하고 필수·선택 항목을 검증�
   assert.equal(result.value.phone, '01012345678');
   assert.equal(validateJoinPayload(validPayload({ privacyConsent: false })).ok, false);
   assert.equal(validateJoinPayload(validPayload({ email: 'wrong' })).ok, false);
-  assert.equal(validateJoinPayload(validPayload({ interest: '허용되지 않은 값' })).ok, false);
+  assert.equal(validateJoinPayload(validPayload({ region: '허용되지 않은 값' })).ok, false);
+  assert.equal(validateJoinPayload(validPayload({ ageGroup: '' })).ok, false);
+  assert.equal(validateJoinPayload(validPayload({ motivation: '짧은 동기' })).ok, false);
+  assert.equal(validateJoinPayload(validPayload({ rulesConsent: false })).ok, false);
+  assert.equal(validateJoinPayload(validPayload({ refundConsent: false })).ok, false);
+  assert.equal(result.value.season, '2027 시즌 1');
 });
 
 test('한국 시간 형식과 수식 시작 입력을 안전한 문자열로 만든다', () => {
@@ -68,7 +85,7 @@ test('한국 시간 형식과 수식 시작 입력을 안전한 문자열로 만
   assert.equal(safeSheetText('일반 입력'), '일반 입력');
 });
 
-test('Google Sheets A:G에 RAW 방식으로 한 행을 추가한다', async () => {
+test('Google Sheets A:V에 RAW 방식으로 한 행을 추가하고 비어 있는 제목 칸을 채운다', async () => {
   const payload = validateJoinPayload(validPayload()).value;
   const calls = [];
   const fetchImpl = async (url, options) => {
@@ -77,19 +94,26 @@ test('Google Sheets A:G에 RAW 방식으로 한 행을 추가한다', async () =
       assert.match(String(options.body), /grant_type=/);
       return new Response(JSON.stringify({ access_token: 'test-access-token' }), { status: 200 });
     }
-    return new Response(JSON.stringify({ updates: { updatedRows: 1 } }), { status: 200 });
+    if (options?.method === 'POST') return new Response(JSON.stringify({ updates: { updatedRows: 1 } }), { status: 200 });
+    if (options?.method === 'PUT') return new Response(JSON.stringify({ updatedRows: 1 }), { status: 200 });
+    return new Response(JSON.stringify({ values: [['접수 시각', '이름', '휴대전화', '이메일', '관심 분야', '개인정보 동의', '소식 수신 동의']] }), { status: 200 });
   };
 
   const result = await appendToGoogleSheet(payload, config, fetchImpl, new Date('2026-10-07T00:00:00.000Z'));
   assert.equal(result.applicationId, payload.applicationId);
-  assert.equal(calls.length, 2);
-  assert.match(calls[1].url, /values\/%EC%8B%9C%ED%8A%B81!A%3AG:append/);
+  assert.equal(calls.length, 4);
+  assert.match(calls[1].url, /values\/%EC%8B%9C%ED%8A%B81!A%3AV:append/);
+  assert.match(calls[3].url, /A1%3AV1\?valueInputOption=RAW/);
+  assert.equal(JSON.parse(calls[3].options.body).values[0][7], '연령대');
   assert.match(calls[1].url, /valueInputOption=RAW/);
   assert.match(calls[1].url, /insertDataOption=INSERT_ROWS/);
   assert.equal(calls[1].options.headers.authorization, 'Bearer test-access-token');
   const sent = JSON.parse(calls[1].options.body);
   assert.deepEqual(sent.values[0], [
-    '2026-10-07 09:00:00', '홍길동', '01012345678', 'reader@example.com', 'AI 활용', '동의', '미동의',
+    '2026-10-07 09:00:00', '홍길동', '01012345678', 'reader@example.com', '', '동의', '미동의',
+    '50대', '서울', '사업자(대표)', '강남에서 카페 운영', 'ChatGPT를 가끔 써요', '3~5권',
+    '혼자서는 책을 끝까지 못 읽어서 지원합니다. 시즌 1 동안 6권을 다 읽고 싶어요.', '', '참여할게요', '지인 추천', '',
+    '동의', '확인', '2027 시즌 1', payload.applicationId,
   ]);
 });
 
