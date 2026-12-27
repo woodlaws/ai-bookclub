@@ -127,6 +127,26 @@ a:hover { color: #2563eb; }
   .archive-grid { grid-template-columns: 1fr !important; }
 }
 
+/* 히어로: 이유진 팀장 사진 */
+.bk-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 56px; align-items: center; }
+.bk-hero-photo { margin: 0; }
+.bk-hero-photo .bk-frame { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 24px 60px rgba(0,0,0,0.45); background: #f4efe8; }
+.bk-hero-photo img { width: 100%; height: auto; aspect-ratio: 1000 / 1246; display: block; }
+.bk-hero-photo .bk-badge { position: absolute; left: 14px; top: 14px; background: #2563eb; color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 800; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+.bk-hero-photo figcaption { margin-top: 14px; text-align: center; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.75); word-break: keep-all; }
+.bk-hero-photo figcaption strong { color: #fff; font-weight: 800; }
+@media (max-width: 1100px) {
+  .bk-hero-grid { grid-template-columns: minmax(0, 1fr) 340px; gap: 36px; }
+}
+@media (max-width: 900px) {
+  .bk-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .bk-hero-photo { max-width: 440px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 480px) {
+  .bk-hero-photo figcaption { font-size: 15px; }
+  .bk-hero-photo .bk-badge { font-size: 13px; padding: 5px 11px; left: 10px; top: 10px; }
+}
+
 /* 2026년 아카이브: 7개월 14권 한눈에 */
 .ar-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 18px; flex-wrap: wrap; }
 .ar-stats { display: flex; gap: 12px; }
@@ -226,6 +246,8 @@ a:hover { color: #2563eb; }
   <div style="position: absolute; right: -60px; top: -60px; width: 500px; height: 500px; border: 2px solid rgba(255,255,255,0.04); border-radius: 50%; pointer-events: none;"></div>
   <div style="position: absolute; left: 8%; bottom: -100px; width: 320px; height: 320px; border: 2px solid rgba(37,99,235,0.12); border-radius: 50%; pointer-events: none;"></div>
   <div class="page-padding" style="max-width: 1340px; margin: 0 auto; padding-top: 72px; padding-bottom: 72px; padding-left: 48px; padding-right: 48px; position: relative; z-index: 1;">
+   <div class="bk-hero-grid">
+   <div>
     <p style="font-size: 16px; font-weight: 700; letter-spacing: 0.14em; color: rgba(147,197,253,1); margin-bottom: 16px; text-transform: uppercase;">Selected Books</p>
     <h1 style="font-size: clamp(36px, 5.5vw, 76px); font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 22px; letter-spacing: -0.02em;">매달 2권, AI 시대에<br/>뇌를 깨우는 독서</h1>
     <p style="font-size: 21px; color: rgba(255,255,255,0.65); line-height: 1.75; max-width: 760px; margin-bottom: 20px;">임헌수의 AI 독서클럽은 책을 단순히 선정하지 않습니다.<br/>매달 2권의 책을 통해 사고방식을 깨우고, AI로 더 깊이 이해하고,<br/>실제 나의 사업과 콘텐츠, 마케팅에 적용할 액션플랜을 만듭니다.</p>
@@ -243,6 +265,15 @@ a:hover { color: #2563eb; }
       <a href="#archive-2026" style="display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #1a2060; border-radius: 10px; padding: 16px 32px; font-size: 20px; font-weight: 700;" style-hover="background:#dbe6ff">2026년 아카이브 한눈에 보기</a>
       <a href="/join" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid rgba(255,255,255,0.3); color: #fff; border-radius: 10px; padding: 16px 32px; font-size: 20px; font-weight: 700;" style-hover="border-color:rgba(255,255,255,0.7)">가입 안내 보기</a>
     </div>
+   </div>
+    <figure class="bk-hero-photo">
+      <div class="bk-frame">
+        <img src="../uploads/books-2026-archive-yujin.jpg" width="1000" height="1246" alt="2026년 AI 독서클럽 선정 도서 14권을 품에 안고 웃고 있는 이유진 팀장" />
+        <span class="bk-badge">2026년 선정 도서 14권</span>
+      </div>
+      <figcaption><strong>이유진 팀장</strong>과 함께 읽은 2026년의 14권</figcaption>
+    </figure>
+   </div>
   </div>
 </section>
 
