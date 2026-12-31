@@ -73,16 +73,19 @@ a:hover { color: #2563eb; }
 .required { color: #dc2626; }
 .form-field input, .form-field select { width: 100%; border: 1.5px solid #c8d4f0; border-radius: 10px; padding: 14px 15px; font: inherit; font-size: 17px; color: #1a2060; background: #fff; }
 .form-field input:focus, .form-field select:focus { outline: 3px solid rgba(37,99,235,.18); border-color: #2563eb; }
-.field-error { min-height: 20px; color: #b91c1c; font-size: 14px; }
+.field-error { min-height: 20px; color: #b91c1c; font-size: 15px; font-weight: 700; }
+.form-field.is-invalid input:not([type="radio"]):not([type="checkbox"]), .form-field.is-invalid select, .form-field.is-invalid textarea { border-color: #dc2626; background: #fff5f5; }
+.form-field.is-invalid .choice span { border-color: #f19999; }
+.check-row.is-invalid { background: #fff1f1; border-radius: 6px; box-shadow: 0 0 0 6px #fff1f1, 0 0 0 8px #f19999; }
 .privacy-notice { background: #f5f7ff; border: 1px solid #dbe4ff; border-radius: 14px; padding: 20px; color: #4a5490; font-size: 15px; line-height: 1.75; }
 .privacy-notice strong { color: #1a2060; }
 .check-row { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; line-height: 1.55; color: #2a3580; }
 .check-row input { width: 20px; height: 20px; margin-top: 2px; flex: 0 0 auto; accent-color: #2563eb; }
 .submit-button { width: 100%; border: 0; border-radius: 12px; padding: 17px 24px; background: #2563eb; color: #fff; font: inherit; font-size: 20px; font-weight: 800; cursor: pointer; }
 .submit-button:disabled { background: #9aa7c8; cursor: not-allowed; }
-.form-status { margin-top: 14px; min-height: 26px; text-align: center; font-size: 16px; font-weight: 700; color: #4a5490; }
+.form-status { margin-top: 14px; min-height: 26px; text-align: center; font-size: 16px; font-weight: 700; color: #4a5490; line-height: 1.6; word-break: keep-all; }
 .form-status.success { color: #047857; }
-.form-status.error { color: #b91c1c; }
+.form-status.error { color: #b91c1c; background: #fff1f1; border: 1.5px solid #f8b4b4; border-radius: 12px; padding: 12px 14px; }
 .optional { font-weight: 500; color: #6b7ab0; }
 .qn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #1a2060; color: #fff; font-size: 14px; font-weight: 900; margin-right: 8px; vertical-align: 1px; }
 .form-step { flex-direction: row; align-items: center; gap: 10px; font-size: 20px; font-weight: 900; color: #1a2060; border-bottom: 2px solid #e0e7ff; padding-bottom: 10px; margin-top: 10px; }

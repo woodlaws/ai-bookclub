@@ -35,7 +35,10 @@ function getJoinConfig(env = process.env) {
 }
 
 function normalizePhone(value) {
-  return String(value || '').replace(/\D/g, '');
+  const digits = String(value || '').replace(/\D/g, '');
+  // +82 10-1234-5678 처럼 국가번호로 들어오면 010...으로 바꾼다.
+  if (/^82(1[016789])\d{7,8}$/.test(digits)) return `0${digits.slice(2)}`;
+  return digits;
 }
 
 function validateJoinPayload(input) {

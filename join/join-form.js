@@ -22,39 +22,69 @@
       if (typeof RadioNodeList !== 'undefined' && field instanceof RadioNodeList) return field.value || '';
       return String(field.value || '');
     };
-    const required = [
-      ['ageGroup', '연령대를 선택해 주세요.'],
-      ['region', '지역을 선택해 주세요.'],
-      ['jobType', '하시는 일을 선택해 주세요.'],
-      ['aiLevel', 'AI 활용 정도를 선택해 주세요.'],
-      ['readingLevel', '최근 1년 독서량을 선택해 주세요.'],
-      ['workshop', '워크숍 참여 의향을 선택해 주세요.'],
-      ['referral', '알게 된 경로를 선택해 주세요.'],
-    ];
-    const errorNames = ['name', 'phone', 'email', 'privacy', 'rules', 'refund', 'jobDetail', 'motivation', ...required.map(([n]) => n)];
-    const validate = () => {
-      errorNames.forEach((name) => fieldError(name, ''));
-      const name = value('name').trim();
-      const phone = value('phone').replace(/\D/g, '');
-      const email = value('email').trim();
-      let firstInvalid = null;
-      const fail = (key, message) => { fieldError(key, message); if (!firstInvalid) firstInvalid = key; };
-      if (name.length < 2 || name.length > 40) fail('name', '이름은 2~40자로 입력해 주세요.');
-      if (!/^01[016789]\d{7,8}$/.test(phone)) fail('phone', '휴대전화 번호를 확인해 주세요.');
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail('email', '이메일 형식을 확인해 주세요.');
-      required.forEach(([key, message]) => { if (!value(key)) fail(key, message); });
-      if (value('jobDetail').trim().length < 2) fail('jobDetail', '하시는 일을 구체적으로 적어 주세요.');
-      if (value('motivation').replace(/\s/g, '').length < 30) fail('motivation', '지원 동기와 목표를 30자 이상 적어 주세요.');
-      if (!form.elements.rulesConsent.checked) fail('rules', '클럽 약속 3가지에 동의해 주세요.');
-      if (!form.elements.refundConsent.checked) fail('refund', '참여 비용과 환불 규정을 확인해 주세요.');
-      if (!form.elements.privacyConsent.checked) fail('privacy', '필수 개인정보 수집·이용 동의가 필요합니다.');
-      if (firstInvalid) {
-        const node = document.getElementById(`${firstInvalid}-error`);
-        const target = node?.closest('.form-field') || node;
-        target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      return !firstInvalid;
+    // 휴대전화: 숫자만 남기고, +82 10-... 처럼 국가번호로 들어오면 010...으로 바꾼다.
+    const normalizePhone = (raw) => {
+      let digits = String(raw || '').replace(/\D/g, '');
+      if (/^82(1[016789])\d{7,8}$/.test(digits)) digits = `0${digits.slice(2)}`;
+      return digits;
     };
+    // 화면 순서대로 검사한다. [키, 아래 상태줄에 보여줄 짧은 이름, 칸 아래 안내 문구, 통과 조건]
+    const checks = [
+      ['name', '1번 이름', '이름은 2~40자로 입력해 주세요.', () => { const n = value('name').trim(); return n.length >= 2 && n.length <= 40; }],
+      ['phone', '2번 휴대전화', '휴대전화 번호를 확인해 주세요. (예: 010-1234-5678)', () => /^01[016789]\d{7,8}$/.test(normalizePhone(value('phone')))],
+      ['ageGroup', '3번 연령대', '연령대를 선택해 주세요.', () => !!value('ageGroup')],
+      ['region', '4번 사는 지역', '지역을 선택해 주세요.', () => !!value('region')],
+      ['email', '이메일', '이메일 형식을 확인해 주세요. 없으면 비워 두셔도 됩니다.', () => { const e = value('email').trim(); return !e || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }],
+      ['jobType', '5번 하시는 일', '하시는 일을 선택해 주세요.', () => !!value('jobType')],
+      ['jobDetail', '6번 하시는 일(구체적으로)', '하시는 일을 구체적으로 적어 주세요.', () => value('jobDetail').trim().length >= 2],
+      ['aiLevel', '7번 AI 활용 정도', 'AI 활용 정도를 하나 눌러 주세요.', () => !!value('aiLevel')],
+      ['readingLevel', '8번 최근 1년 독서량', '최근 1년 독서량을 하나 눌러 주세요.', () => !!value('readingLevel')],
+      ['motivation', '9번 지원 동기(30자 이상)', '지원 동기와 목표를 30자 이상 적어 주세요. (띄어쓰기 제외)', () => value('motivation').replace(/\s/g, '').length >= 30],
+      ['workshop', '11번 워크숍 참여 의향', '워크숍 참여 의향을 하나 눌러 주세요.', () => !!value('workshop')],
+      ['referral', '12번 알게 된 경로', '알게 된 경로를 선택해 주세요.', () => !!value('referral')],
+      ['rules', '약속 3가지 동의 체크', '[필수] 약속 3가지 동의에 체크해 주세요.', () => form.elements.rulesConsent.checked],
+      ['refund', '환불 규정 확인 체크', '[필수] 참여 비용과 환불 규정 확인에 체크해 주세요.', () => form.elements.refundConsent.checked],
+      ['privacy', '개인정보 동의 체크', '[필수] 개인정보 수집·이용 동의에 체크해 주세요.', () => form.elements.privacyConsent.checked],
+    ];
+    const invalidHost = (key) => {
+      const node = document.getElementById(`${key}-error`);
+      if (!node) return null;
+      // 동의 체크칸은 바로 위 체크 줄을, 나머지는 칸 전체를 표시한다.
+      const prev = node.previousElementSibling;
+      if (prev?.classList.contains('check-row')) return prev;
+      return node.closest('.form-field') || node;
+    };
+    let attempted = false;
+    const validate = ({ scroll = false } = {}) => {
+      const failed = [];
+      checks.forEach(([key, label, message, ok]) => {
+        const pass = ok();
+        fieldError(key, pass ? '' : message);
+        invalidHost(key)?.classList.toggle('is-invalid', !pass);
+        if (!pass) failed.push({ key, label });
+      });
+      if (scroll && failed.length) {
+        const target = invalidHost(failed[0].key);
+        const smooth = 'scrollBehavior' in document.documentElement.style;
+        target?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+        const control = target?.querySelector('input:not([type="hidden"]), select, textarea');
+        if (control) setTimeout(() => { try { control.focus({ preventScroll: true }); } catch { /* 일부 브라우저 */ } }, smooth ? 450 : 0);
+      }
+      return failed;
+    };
+    const failMessage = (failed) => {
+      const names = failed.map((f) => f.label);
+      const shown = names.length > 4 ? `${names.slice(0, 4).join(', ')} 외 ${names.length - 4}개` : names.join(', ');
+      return `아직 안 된 항목 ${failed.length}개: ${shown}. 빨간색으로 표시한 곳을 채워 주세요.`;
+    };
+    // 한 번 신청하기를 누른 뒤에는 고칠 때마다 바로 빨간 표시를 지운다.
+    const recheck = () => {
+      if (!attempted) return;
+      const failed = validate();
+      setStatus(failed.length ? failMessage(failed) : '모두 입력되었습니다. 신청하기를 눌러 주세요.', failed.length ? 'error' : '');
+    };
+    form.addEventListener('input', recheck);
+    form.addEventListener('change', recheck);
     const motivation = form.elements.motivation;
     const counter = document.getElementById('motivation-count');
     const updateCount = () => {
@@ -92,7 +122,9 @@
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!configured) return setStatus('온라인 신청 접수 준비 중입니다.');
-      if (!validate()) return setStatus('입력 내용을 확인해 주세요.', 'error');
+      attempted = true;
+      const failed = validate({ scroll: true });
+      if (failed.length) return setStatus(failMessage(failed), 'error');
       const submit = document.getElementById('join-submit');
       submit.disabled = true;
       submit.textContent = '접수 중…';
@@ -100,7 +132,7 @@
       const payload = {
         applicationId: getApplicationId(),
         name: form.elements.name.value,
-        phone: form.elements.phone.value,
+        phone: normalizePhone(form.elements.phone.value),
         email: form.elements.email.value,
         ageGroup: value('ageGroup'),
         region: value('region'),
@@ -128,6 +160,7 @@
         const body = await response.json().catch(() => null);
         if (!response.ok || body?.ok !== true || body.applicationId !== payload.applicationId) throw new Error(body?.message || '신청을 저장하지 못했습니다.');
         form.reset();
+        attempted = false;
         updateCount();
         sessionStorage.removeItem('joinApplicationId');
         configured = false;

@@ -66,6 +66,8 @@ test('Sheets 환경 변수 세 가지가 있을 때만 접수가 활성화된다
 
 test('휴대전화 앞자리 0을 보존하고 필수·선택 항목을 검증한다', () => {
   assert.equal(normalizePhone('010-1234-5678'), '01012345678');
+  assert.equal(normalizePhone('+82 10-1234-5678'), '01012345678');
+  assert.equal(validateJoinPayload(validPayload({ phone: '+82 10 1234 5678' })).value.phone, '01012345678');
   const result = validateJoinPayload(validPayload());
   assert.equal(result.ok, true);
   assert.equal(result.value.phone, '01012345678');
